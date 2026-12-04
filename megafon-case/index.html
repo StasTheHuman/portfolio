@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МегаФон 3.0 — кейс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: уверенный кейс продуктовой команды, факты вместо эпитетов
+   IDEA: страница ведёт себя как витрина приложения: экраны в руках, рядом цифры
+   PICTURE: живые мокапы телефонов с настоящими экранами, листающиеся тарифы
+   COLOUR and TYPE: зелёный МегаФона, фиолетовый как поддержка, белое поле; Golos Text
+   LAYOUT: зелёный первый экран с веером телефонов, затем главы «решение → эффект» */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1311);--soft:light-dark(#f3f5f4,#161d1a);--ink:light-dark(#17201c,#eef3f0);--mute:light-dark(#5d6762,#a3aea8);--line:light-dark(#e3e8e5,#26302c);--g:#00b956;--gd:#00984a;--p:#731982;--pd:#4f0f5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,66px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch}
+.mute{color:var(--mute)}
+/* hero */
+.hero{padding-top:clamp(36px,4.5vw,64px);background:radial-gradient(120% 80% at 50% 0%,#14d36d 0%,var(--g) 45%,var(--gd) 100%);color:#fff;padding-bottom:0;overflow:hidden;position:relative}
+.hero .in{display:grid;justify-items:center;text-align:center;gap:20px}
+.kick{font-weight:600;font-size:15px;opacity:.9}
+.hero .lead{opacity:.95;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.pill{border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill.solid{background:#fff;color:var(--gd);border-color:#fff}
+.stage{position:relative;height:clamp(380px,46vw,580px);width:100%;max-width:980px;margin-top:clamp(16px,2.5vw,32px)}
+.stage .phone{position:absolute;left:50%;top:0}
+.stage .p1{--w:clamp(190px,24vw,290px);transform:translateX(-50%);z-index:3;animation:rise 1s .1s both cubic-bezier(.2,.8,.2,1)}
+.stage .p2{--w:clamp(150px,20vw,240px);transform:translateX(-128%) translateY(14%) rotate(-9deg);z-index:2;animation:riseL 1s .3s both cubic-bezier(.2,.8,.2,1)}
+.stage .p3{--w:clamp(150px,20vw,240px);transform:translateX(28%) translateY(14%) rotate(9deg);z-index:2;animation:riseR 1s .45s both cubic-bezier(.2,.8,.2,1)}
+.stage .fl{animation:float 6s ease-in-out infinite}
+.stage .p2 .fl{animation-delay:-2s}.stage .p3 .fl{animation-delay:-4s}
+@keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(30%)}}
+@keyframes riseL{from{opacity:0;transform:translateX(-90%) translateY(40%) rotate(0)}}
+@keyframes riseR{from{opacity:0;transform:translateX(-10%) translateY(40%) rotate(0)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+/* phone */
+.phone{width:var(--w,260px);flex:none}
+.body{padding:9px;border-radius:calc(var(--w,260px)*.16);background:linear-gradient(145deg,#2b2f36,#0d0f12 60%,#2b2f36);box-shadow:inset 0 0 0 1.5px #464b54,0 40px 70px -30px rgba(0,30,15,.55),0 12px 24px -12px rgba(0,0,0,.35);position:relative}
+.body::after{content:"";position:absolute;top:calc(9px + var(--w,260px)*.035);left:50%;width:30%;height:calc(var(--w,260px)*.075);transform:translateX(-50%);background:#0a0b0d;border-radius:99px;z-index:2}
+.scr{border-radius:calc(var(--w,260px)*.125);overflow:hidden;background:var(--sb,#fff);position:relative;padding-top:calc(var(--w,260px)*.12)}
+.scr img{width:100%;aspect-ratio:var(--r);object-fit:cover;object-position:50% 0;transform:scale(1.035);transform-origin:50% 0}
+.scr.tall img{aspect-ratio:.47;animation:pan 14s ease-in-out infinite}
+@keyframes pan{0%,14%{object-position:50% 0}46%,62%{object-position:50% 100%}94%,100%{object-position:50% 0}}
+figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;color:var(--mute);max-width:26ch;margin-inline:auto}
+/* results */
+.res{background:var(--bg)}
+.res .top{max-width:760px}
+.csi{font-size:clamp(17px,1.6vw,20px);margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:clamp(32px,5vw,56px);background:var(--line);border-radius:24px;overflow:hidden}
+.stat{background:var(--soft);padding:28px 24px 26px}
+.num{font-size:clamp(40px,4.6vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--g);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat p{margin-top:12px;font-size:15px;line-height:1.4}
+.tasks{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:t}
+.tasks li{border-top:2px solid var(--ink);padding-top:14px;font-size:16px;line-height:1.45}
+.tasks li b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+/* chapters */
+.ch .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:start;margin-bottom:clamp(32px,5vw,56px)}
+.ch .head .lead{display:grid;gap:14px}
+.eff{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--g);color:#fff;border-radius:18px;padding:14px 20px;margin-top:6px}
+.eff b{font-size:30px;line-height:1;font-weight:800;white-space:nowrap}
+.eff span{font-size:15px;line-height:1.35;max-width:34ch}
+.shot{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 24px 50px -30px rgba(0,40,20,.35)}
+.ds{display:grid;gap:20px}
+.ds .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ds .shot{padding:clamp(8px,1.5vw,20px)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:start;justify-items:center}
+.trio .phone{--w:250px}
+.trio .mid{margin-top:-24px}
+.purple{background:var(--p);color:#fff}
+.purple .mute,.purple figcaption{color:rgba(255,255,255,.75)}
+.purple .eff{background:#fff;color:var(--p)}
+.duo{display:flex;gap:clamp(20px,4vw,48px);justify-content:center;align-items:flex-start}
+.duo .phone{--w:clamp(150px,19vw,250px)}
+.duo .phone:last-child{margin-top:72px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.kpi div{background:rgba(255,255,255,.12);border-radius:18px;padding:18px}
+.kpi b{display:block;font-size:clamp(32px,3.6vw,46px);line-height:1;font-weight:800;color:#5cf59a;white-space:nowrap}
+.kpi div>span{font-size:14px;opacity:.85}
+.games{background:var(--pd);color:#fff}
+.games .trio .phone{--w:240px}
+.games h3{margin-top:22px;text-align:center}
+.games figcaption{color:rgba(255,255,255,.75)}
+.games .trio>div:nth-child(2){margin-top:56px}
+.mech{display:flex;flex-wrap:wrap;gap:8px}
+.mech span{border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--soft);border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.card .shot{border-radius:0;box-shadow:none}
+.card .tx{padding:24px 26px 28px;display:grid;gap:10px;align-content:start}
+.card .m{font-size:clamp(34px,3.6vw,46px);font-weight:800;line-height:1;color:var(--g);letter-spacing:-.02em;white-space:nowrap}
+.card .m small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0;white-space:normal;display:block;margin-top:6px;line-height:1.35}
+.aw{background:var(--g);color:#fff}
+.awh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.tally{display:flex;gap:10px;flex-wrap:wrap}
+.tally span{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;white-space:nowrap}
+.dot{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 4px 10px -4px rgba(0,0,0,.35)}
+.gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#f4c534 55%,#c8920c)}
+.silver{background:radial-gradient(circle at 35% 30%,#fff,#cfd6dc 55%,#8e9aa4)}
+.bronze{background:radial-gradient(circle at 35% 30%,#ffe0c2,#d98b4a 55%,#9c5520)}
+.awg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:36px;align-items:start}
+.grp{border-radius:28px;padding:clamp(22px,3vw,32px);background:rgba(255,255,255,.12)}
+.grp h3{margin-bottom:6px}
+.grp h4{margin:22px 0 4px;font-size:17px;font-weight:700}
+.al{list-style:none;margin:0;padding:0}
+.al li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.al li:last-child{border-bottom:0}
+.al b{display:block;font-size:16px;line-height:1.3;font-weight:600}
+.al small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+.prize{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px 5px 6px}
+.prize i{width:16px;height:16px;border-radius:50%;display:inline-block;margin-right:-2px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (max-width:900px){.trio .phone,.games .trio .phone{--w:200px}.duo .phone{--w:220px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.res .top,.ch .head{grid-template-columns:minmax(0,1fr)}.awg,.awh{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){body{font-size:16px}.tasks,.svc,.ds .row{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr);gap:40px}.trio .mid,.games .trio>div:nth-child(2){margin-top:0}.trio .phone,.games .trio .phone{--w:240px}.duo .phone{--w:150px}.kpi{grid-template-columns:minmax(0,1fr)}.duo .phone:last-child{margin-top:40px}.stage{height:400px}.stage .p2{transform:translateX(-112%) translateY(18%) rotate(-9deg)}.stage .p3{transform:translateX(12%) translateY(18%) rotate(9deg)}.stat{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div class="kick">Кейс · МегаФон · запуск 1 июля 2022</div>
+    <h1>Мобильное приложение МегаФон 3.0</h1>
+    <p class="lead">Личный кабинет, который всегда под рукой. Новая дизайн-система, пересобранный главный экран и сервисы экосистемы в одном приложении.</p>
+    <div class="pills"><span class="pill solid">10 наград Tagline Awards и Workspace Digital Awards</span><span class="pill">iOS и Android</span></div>
+    <div class="stage" aria-label="Экраны приложения">
+      <div class="phone p2"><div class="fl"><div class="body"><div class="scr" style="--sb:#fff"><img src="img/b.webp" style="--r:388/777" alt="Главный экран: блок тарифа"></div></div></div></div>
+      <div class="phone p1"><div class="fl"><div class="body"><div class="scr" style="--sb:#05a34e"><img src="img/a.webp" style="--r:388/827" alt="Главный экран: баланс и остатки"></div></div></div></div>
+      <div class="phone p3"><div class="fl"><div class="body"><div class="scr" style="--sb:#e9f0fb"><img src="img/c.webp" style="--r:388/777" alt="Главный экран: блок сервисов"></div></div></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band res">
+  <div class="in">
+    <div class="top">
+      <div class="rv">
+        <h2>Приложение стало лидером рынка по CSI</h2>
+        <p class="csi mute">Среди мобильных приложений сотовых операторов, по итогам июня–октября 2022 года.</p>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><div class="num"><span data-to="8">0</span> из 10</div><p>абонентов пользуются приложением</p></div>
+      <div class="stat"><div class="num"><span data-to="99.9" data-d="1">0</span>%</div><p>техническая доступность</p></div>
+      <div class="stat"><div class="num">в <span data-to="16">0</span> раз</div><p>меньше падений</p></div>
+      <div class="stat"><div class="num">×<span data-to="1.5" data-d="1">0</span></div><p>больше платёжных операций благодаря удобству</p></div>
+    </div>
+    <h3 class="rv" style="margin-top:clamp(40px,6vw,72px)">Что нужно было сделать</h3>
+    <ol class="tasks rv">
+      <li>Улучшить коммуникацию абонентов с приложением</li>
+      <li>Объединить в приложении сервисы экосистемы и услуги связи</li>
+      <li>Вывести на новый уровень доступность, удобство и быстродействие</li>
+      <li>Переосмыслить визуальный подход: дизайн-систему и паттерны взаимодействия</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band ch" style="background:var(--soft)">
+  <div class="in">
+    <div class="head">
+      <h2 class="rv">Построили новую дизайн-систему с нуля</h2>
+      <div class="lead rv">
+        <p>Добились гибкости и визуальной консистентности всех элементов. Систему внедрили и в макетах, и в разработке: командам стало проще работать над разными экранами.</p>
+        <p class="mute">Из базы переиспользуемых компонентов собирается интерфейс любой сложности, а анимации и иллюстрации делают общение с приложением эмоциональнее.</p>
+      </div>
+    </div>
+    <div class="ds">
+      <div class="shot rv"><img src="img/l.webp" alt="Компоненты дизайн-системы: табы, сообщения, кнопки, чекбоксы, чипсы, типографика" loading="lazy"></div>
+      <div class="row">
+        <div class="shot rv"><img src="img/m.webp" alt="Базовые карточки-шаблоны" loading="lazy"></div>
+        <div class="shot rv"><img src="img/n.webp" alt="Иллюстрации для ошибок и успешных сценариев" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ch">
+  <div class="in">
+    <div class="head">
+      <h2 class="rv">Пересобрали главный экран вокруг потребностей пользователей</h2>
+      <div class="lead rv">
+        <p>Проанализировали потребности пользователей и перестроили экран. Наверху крупно баланс, пополнение и остатки пакетов, в середине расходы с цветными категориями, тариф и услуги на крупных плитках. Однотипные кнопки внизу оптимизировали, разделы перераспределили.</p>
+        <div><div class="eff"><b>+50%</b><span>подключений дополнительного номера принёс интерактивный блок сервисов</span></div></div>
+      </div>
+    </div>
+    <div class="trio">
+      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr"><img src="img/b.webp" style="--r:388/777" alt="Блок тарифа на главном экране" loading="lazy"></div></div></div><figcaption>Вынесли информацию о тарифе на главный экран</figcaption></figure>
+      <figure class="rv mid" style="margin:0"><div class="phone"><div class="body"><div class="scr" style="--sb:#05a34e"><img src="img/a.webp" style="--r:388/827" alt="Баланс, остатки, истории и расходы" loading="lazy"></div></div></div><figcaption>Оставили ключевую информацию на виду</figcaption></figure>
+      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr" style="--sb:#e9f0fb"><img src="img/c.webp" style="--r:388/777" alt="Интерактивный блок сервисов" loading="lazy"></div></div></div><figcaption>Создали интерактивный блок сервисов: статус и управление без перехода в разделы</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band ch purple">
+  <div class="in">
+    <div class="head">
+      <div class="rv" style="display:grid;gap:22px">
+        <h2>«Для меня»: персональная лента предложений</h2>
+        <p class="lead">Пользователь выбирает интересные категории и сразу видит доступные офферы с бейджем «По интересам». Ленту можно перенастраивать сколько угодно раз.</p>
+        <div class="kpi">
+          <div><b>×<span data-to="1.5" data-d="1">0</span></b><span>MAU</span></div>
+          <div><b>×<span data-to="2">0</span></b><span>DAU</span></div>
+          <div><b>+<span data-to="30">0</span>%</b><span>Revenue</span></div>
+        </div>
+      </div>
+      <div class="duo rv">
+        <div class="phone"><div class="body"><div class="scr" style="--sb:#2b1446"><img src="img/d.webp" style="--r:386/755" alt="Раздел «Для меня»: игры и смартшопинг" loading="lazy"></div></div></div>
+        <div class="phone"><div class="body"><div class="scr"><img src="img/e.webp" style="--r:388/751" alt="Выбор категорий для ленты" loading="lazy"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ch games">
+  <div class="in">
+    <div class="head">
+      <h2 class="rv">Запустили игровой центр</h2>
+      <div class="lead rv">
+        <p>Несколько больших игр работают параллельно, а разные механики дают выбор, как отвлечься и получить призы. Для игр продумывали не только механику и призы, но и визуальную, контентную и даже звуковую часть.</p>
+        <div class="mech"><span>3 в ряд</span><span>Раннер</span><span>Текстовый квест</span><span>Лутбокс</span></div>
+        <div><div class="eff"><b>Миллионы</b><span>человек поиграли в игры</span></div></div>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#e8d6c8"><img src="img/f.webp" style="--r:386/842" alt="Игра «Панельки нашего двора»" loading="lazy"></div></div></div><h3>Панельки нашего двора</h3><figcaption>Пиксельный стиль и отсылки к советской и постсоветской эпохам. Цель: построить самую высокую панельку</figcaption><div style="text-align:center"><span class="prize"><i class="gold"></i><i class="silver"></i><i class="bronze"></i>&nbsp;Tagline и Workspace</span></div></div>
+      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#14122a"><img src="img/g.webp" style="--r:388/837" alt="Игра «Тайны галактики»" loading="lazy"></div></div></div><h3>Тайны галактики</h3><figcaption>Футуристические «3 в ряд» с пазлом, своей планетой и колесом фортуны</figcaption><div style="text-align:center"><span class="prize"><i class="bronze"></i>&nbsp;Tagline Awards 2022</span></div></div>
+      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#7fcf6b"><img src="img/h.webp" style="--r:386/840" alt="Игра «МегаСлова»" loading="lazy"></div></div></div><h3>МегаСлова</h3><figcaption>Классический филворд: яркие цвета уравновешивают интеллектуальную часть</figcaption></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ch">
+  <div class="in">
+    <div class="head">
+      <h2 class="rv">Пересобрали страницу тарифа: сначала цифры</h2>
+      <div class="lead rv">
+        <p>Перераспределили информацию по важности: наверху цифры, категории услуг связи разделены. Для МегаСил сделали яркие карточки с переключателями, чтобы их было легко найти и сразу настроить.</p>
+      </div>
+    </div>
+    <div class="duo">
+      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr tall"><img src="img/i.webp" alt="Детальная страница тарифа" loading="lazy"></div></div></div><figcaption>Цифры наверху, услуги по категориям</figcaption></figure>
+      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr tall"><img src="img/j.webp" style="animation-delay:-5s" alt="МегаСилы с переключателями" loading="lazy"></div></div></div><figcaption>Карточки МегаСил с переключателями</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" style="background:var(--soft)">
+  <div class="in">
+    <div class="head">
+      <h2 class="rv">Встроили сервисы экосистемы</h2>
+      <p class="lead rv">Безопасность, кино, контент и покупки теперь внутри приложения, без перехода на отдельные сайты.</p>
+    </div>
+    <div class="svc">
+      <article class="card rv"><div class="shot"><img src="img/eva.webp" alt="Агент Ева" loading="lazy"></div><div class="tx"><h3>Агент Ева</h3><p class="mute">Бесплатный помощник: предупреждает о небезопасных сайтах и попытках подключить платную подписку, фильтрует спам-звонки и отвечает на звонки как секретарь.</p><div class="m">500 000+<small>абонентов подключили меньше чем за 3 месяца</small></div></div></article>
+      <article class="card rv"><div class="shot"><img src="img/st.webp" alt="Истории на главном экране" loading="lazy"></div><div class="tx"><h3>Истории</h3><p class="mute">Полезный и развлекательный контент в формате сторис на главном экране: инструкции и важные изменения.</p><div class="m">83 млн+<small>просмотров с момента запуска, 81% реакций — лайки</small></div></div></article>
+      <article class="card rv"><div class="shot"><img src="img/start.webp" alt="Онлайн-кинотеатр START" loading="lazy"></div><div class="tx"><h3>START</h3><p class="mute">Состояние оплаты подписки и популярный контент онлайн-кинотеатра прямо в приложении.</p></div></article>
+      <article class="card rv"><div class="shot"><img src="img/shop.webp" alt="Интернет-магазин в приложении" loading="lazy"></div><div class="tx"><h3>Интернет-магазин</h3><p class="mute">Витрина популярных товаров, каталог и акции. Заказ оформляется и отслеживается в приложении.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band aw">
+  <div class="in">
+    <div class="awh rv">
+      <h2>10 наград приложению и его играм</h2>
+      <div class="tally"><span><i class="dot gold"></i>5</span><span><i class="dot silver"></i>2</span><span><i class="dot bronze"></i>3</span></div>
+    </div>
+    <div class="awg">
+      <div class="grp rv"><h3>Приложение МегаФон 3.0</h3><ul class="al"><li><span class="dot gold"></span><span><b>Лучшее приложение для телеком-, IT- и интернет-компании</b><small>Tagline Awards 2022 · золото</small></span></li><li><span class="dot gold"></span><span><b>Лучший дизайн</b><small>Tagline Awards 2022 · золото</small></span></li><li><span class="dot gold"></span><span><b>Лучшее юзабилити</b><small>Tagline Awards 2022 · золото</small></span></li><li><span class="dot gold"></span><span><b>Мобильные приложения / IT-технологии и онлайн-сервисы</b><small>Workspace Digital Awards 2023 · 1 место</small></span></li><li><span class="dot silver"></span><span><b>Совершенное исполнение (Craft)</b><small>Tagline Awards 2022 · серебро</small></span></li><li><span class="dot bronze"></span><span><b>Лучший мобильный сервис</b><small>Tagline Awards 2022 · бронза</small></span></li></ul></div>
+      <div class="grp rv"><h3>Игры игрового центра</h3><h4>Панельки нашего двора</h4><ul class="al"><li><span class="dot gold"></span><span><b>Лучшее приложение для телеком-, IT- и интернет-компании</b><small>Tagline Awards 2022 · золото</small></span></li><li><span class="dot silver"></span><span><b>Лучшая мобильная игра</b><small>Tagline Awards 2022 · серебро</small></span></li><li><span class="dot bronze"></span><span><b>Мобильные приложения / Игры</b><small>Workspace Digital Awards 2023 · 3 место</small></span></li></ul><h4>Тайны галактики</h4><ul class="al"><li><span class="dot bronze"></span><span><b>Лучшая мобильная игра</b><small>Tagline Awards 2022 · бронза</small></span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+  const count = el => {
+    const to = parseFloat(el.dataset.to), d = +(el.dataset.d || 0);
+    if (rm) { el.textContent = fmt(to, d); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = fmt(to * e, d); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      e.target.classList.add('on');
+      e.target.querySelectorAll('[data-to]').forEach(count);
+      io.unobserve(e.target);
+    }
+  }, { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  document.querySelectorAll('[data-to]').forEach(el => { if (!el.closest('.rv')) count(el); });
+}
+</script>
+</body>
+</html>

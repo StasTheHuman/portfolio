@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yota: команда быстрых гипотез</title>
+<meta name="description" content="Лендинги для геймеров, любителей аниме и коллаборация Yota × Blink">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..900&display=swap">
+<style>
+* { margin:0; padding:0; box-sizing:content-box; }
+html, body { background:#0A0F1E; }
+body { font-family:'Montserrat', Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+main { display:flex; flex-direction:column; gap:10px; max-width:1920px; margin:0 auto; }
+.stage { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; }
+.stage > section { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; transform:scale(var(--kx,0.5),var(--ky,0.5)); overflow:hidden; }
+.stage aside { display:none; }
+ul { list-style:disc; }
+/* deck styles */
+:root{--ink:#0A0F1E;--ink2:#141C36;--paper:#F3F6F9;--cyan:#00AEEF;--cyan-ink:#0072AD;--soft-d:#A9B6CC;--soft-l:#46536B;}
+body{font-family:'Montserrat', Arial, sans-serif;}
+section{padding:128px;box-sizing:border-box;}
+section.dark{background:#0A0F1E;color:#F3F6F9;}
+section.light{background:#F3F6F9;color:#0A0F1E;}
+section.cyan{background:#00AEEF;color:#0A0F1E;}
+
+.eyebrow{font-size:24px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#00AEEF;margin:0 0 20px 0;}
+.light .eyebrow{color:#0072AD;}
+.cyan .eyebrow{color:#0A0F1E;}
+
+.mega{font-size:140px;font-weight:900;line-height:0.95;text-transform:uppercase;letter-spacing:-2px;margin:0;}
+.title{font-size:80px;font-weight:900;line-height:1.0;text-transform:uppercase;letter-spacing:-1px;margin:0;}
+.lead{font-size:32px;font-weight:500;line-height:1.4;margin:0;}
+.body{font-size:28px;font-weight:500;line-height:1.4;margin:0;}
+.small{font-size:24px;font-weight:600;line-height:1.35;margin:0;}
+.dark .soft{color:#A9B6CC;}
+.light .soft{color:#46536B;}
+.accent{color:#00AEEF;}
+.light .accent{color:#0072AD;}
+
+.shot{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.45);object-fit:cover;}
+.light .shot{box-shadow:0 20px 50px rgba(10,15,30,0.18);}
+
+/* cover collage */
+.collage{position:absolute;left:1010px;top:150px;width:782px;height:780px;}
+.c-gamer{position:absolute;left:0;top:30px;width:620px;height:341px;transform:rotate(-4deg);}
+.c-anime{position:absolute;left:60px;top:470px;width:640px;height:267px;transform:rotate(3deg);}
+.c-blink{position:absolute;left:520px;top:150px;width:250px;height:500px;transform:rotate(6deg);border-radius:28px;}
+
+/* team steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;}
+.step{background:#FFFFFF;border-radius:24px;padding:32px;border:2px solid #DCE4EC;}
+.step .num{font-size:24px;font-weight:800;color:#0072AD;margin:0 0 16px 0;}
+.step h3{font-size:36px;font-weight:800;line-height:1.1;margin:0 0 12px 0;}
+.step .small{color:#46536B;}
+.note{display:flex;gap:24px;align-items:center;margin-top:40px;}
+.pill{font-size:28px;font-weight:800;background:#0A0F1E;color:#F3F6F9;padding:14px 28px;border-radius:999px;margin:0;}
+
+/* goals */
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:80px;}
+.goal{border-top:4px solid #0A0F1E;padding:32px 0 48px 0;}
+.goal .num{font-size:24px;font-weight:800;margin:0 0 8px 0;}
+.goal h3{font-size:64px;font-weight:900;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:-1px;}
+
+/* two-column rows */
+.row{display:flex;gap:64px;align-items:flex-start;margin-top:48px;}
+.col-text{display:flex;flex-direction:column;gap:28px;}
+.fact{border-left:4px solid #00AEEF;padding-left:24px;}
+.fact .k{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#00AEEF;margin:0 0 6px 0;}
+.light .fact .k{color:#0072AD;}
+
+/* result */
+.result{display:flex;gap:96px;align-items:center;margin-top:40px;}
+.big{font-size:300px;font-weight:900;line-height:0.9;letter-spacing:-8px;margin:0;}
+.awards{display:flex;flex-direction:column;gap:32px;width:640px;}
+.award{background:#0A0F1E;color:#F3F6F9;border-radius:24px;padding:32px 36px;}
+.award .k{font-size:24px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#00AEEF;margin:0 0 8px 0;}
+.award h3{font-size:36px;font-weight:800;line-height:1.15;margin:0;}
+
+/* stats */
+.stats{display:flex;flex-direction:column;gap:20px;width:600px;}
+.stat{background:#141C36;border-radius:24px;padding:22px 28px;}
+.stat .v{font-size:48px;font-weight:900;line-height:1;margin:0 0 8px 0;color:#F3F6F9;}
+.stat .small{color:#A9B6CC;}
+
+/* anime */
+.tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px;}
+.tag{font-size:24px;font-weight:800;background:#00AEEF;color:#0A0F1E;padding:10px 22px;border-radius:12px;margin:0;}
+.cap{margin-top:20px;}
+
+/* blink steps */
+.bsteps{display:flex;flex-direction:column;gap:20px;margin-top:40px;}
+.bstep{display:flex;gap:24px;align-items:flex-start;}
+.bnum{font-size:32px;font-weight:900;background:#00AEEF;color:#0A0F1E;width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;flex:none;margin:0;}
+.phones{display:flex;gap:32px;}
+.phone{width:360px;height:720px;border-radius:32px;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+
+/* final */
+.trio{display:flex;gap:24px;margin-top:64px;}
+.chip{font-size:32px;font-weight:800;border:3px solid #00AEEF;color:#F3F6F9;padding:16px 32px;border-radius:999px;margin:0;}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+.rise{animation:rise 600ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 120ms);}
+
+
+</style>
+</head>
+<body>
+<main>
+<div class="stage"><section id="cover" class="dark" data-transition="fade">
+<div class="collage">
+<img class="shot c-gamer" src="img/gamer_hero.webp" alt="Лендинг игрового тарифа Yota: «Дарим игровую валюту»">
+<img class="shot c-anime" src="img/anime_hero.webp" alt="Аниме-лендинг Yota: «Максимум связи»">
+<img class="shot c-blink" src="img/blink_a.webp" alt="Мобильный лендинг Yota × Blink: «Падай на хвост Yota»">
+</div>
+<div style="width:820px;height:824px;display:flex;flex-direction:column;justify-content:center;">
+<p class="eyebrow rise" style="--i:0">Yota · экспериментальная команда</p>
+<h1 class="mega rise" style="--i:1">Быстро.<br>Дёшево.<br><span class="accent">Смело.</span></h1>
+<p class="lead soft rise" style="--i:2;margin-top:48px;">Как мы проверяли гипотезы для поколения Z: лендинги для геймеров, любителей аниме и коллаборация с Blink</p>
+</div>
+<aside>Обложка. Три кадра справа: игровой тариф, аниме-лендинг и коллаборация с Blink.</aside>
+</section>
+</div>
+<div class="stage"><section id="team" class="light">
+<p class="eyebrow">Команда быстрых гипотез</p>
+<h2 class="title" style="font-size:72px;width:1500px;">Увидели повод. Проверили гипотезу. Сняли сливки.</h2>
+<p class="lead soft" style="margin-top:32px;width:1400px;">Экспериментальная команда генерировала быстрые гипотезы, в том числе как оперативную реакцию на события в медиапространстве, и в кратчайшие сроки запускала механику, чтобы их отработать.</p>
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="num">01</p><h3>Гипотеза</h3><p class="small">Идея или повод из медиаповестки</p></div>
+<div class="step rise" style="--i:1"><p class="num">02</p><h3>Механика</h3><p class="small">Простой сценарий и понятный оффер</p></div>
+<div class="step rise" style="--i:2"><p class="num">03</p><h3>Запуск</h3><p class="small">Лендинг в кратчайшие сроки и без большого бюджета</p></div>
+<div class="step rise" style="--i:3"><p class="num">04</p><h3>Сливки</h3><p class="small">Горячий интерес аудитории, пока тема на пике</p></div>
+</div>
+<div class="note"><p class="pill">Ключевое отличие</p><p class="body">Быстрый и недорогой запуск. И не только быстро, но и смело.</p></div>
+</section>
+</div>
+<div class="stage"><section id="goals" class="cyan">
+<p class="eyebrow">Цели</p>
+<h2 class="title" style="font-size:72px;">Что должен дать каждый запуск</h2>
+<div class="goals">
+<div class="goal rise" style="--i:0"><p class="num">01</p><h3>Горячие клики</h3></div>
+<div class="goal rise" style="--i:1"><p class="num">02</p><h3>Высокая конверсия</h3></div>
+<div class="goal rise" style="--i:2"><p class="num">03</p><h3>Рост спонтанного знания бренда</h3></div>
+<div class="goal rise" style="--i:3"><p class="num">04</p><h3>Имидж у поколения Z</h3></div>
+</div>
+</section>
+</div>
+<div class="stage"><section id="streamers" class="dark">
+<p class="eyebrow">Первый запуск · Yota для геймеров · 2023</p>
+<h2 class="title">Смотри и не считай ГБ</h2>
+<div class="row">
+<div class="col-text" style="width:700px;">
+<div class="fact rise" style="--i:0"><p class="k">Наблюдение</p><p class="body">С трансляций на Twitch конверсия выше, чем с других площадок</p></div>
+<div class="fact rise" style="--i:1"><p class="k">Гипотеза</p><p class="body">Лендинг под медийное лицо и спецоффер: бесплатный трафик на Twitch</p></div>
+<div class="fact rise" style="--i:2"><p class="k">Механика</p><p class="body">Три стримера, включая Buster и Frametamer, у каждого больше 100 000 постоянных зрителей. Лендинг обновляли под каждый флайт, добавили пасхалки и свой калькулятор тарифа</p></div>
+</div>
+<img loading="lazy" class="shot" src="img/tl_mobile.webp" alt="Экраны лендинга «Смотри и не считай ГБ»: стример на первом экране, шаги участия, калькулятор тарифа и пасхалки" style="width:900px;height:506px;">
+</div>
+</section>
+</div>
+<div class="stage"><section id="result" class="cyan">
+<div style="height:824px;display:flex;flex-direction:column;justify-content:center;">
+<p class="eyebrow">Результат первого запуска</p>
+<div class="result">
+<div style="display:flex;flex-direction:column;gap:24px;width:900px;">
+<p class="big rise" style="--i:0">+37%</p>
+<p class="lead rise" style="--i:1;font-weight:700;">конверсия выше, чем у других PR-кампаний</p>
+<p class="body rise" style="--i:2;">Пасхалки на лендинге нашёл примерно каждый десятый пользователь</p>
+</div>
+<div class="awards">
+<div class="award rise" style="--i:2"><p class="k">Серебро · Tagline Awards 2023</p><h3>Лучшая кампания для телеком-, IT- и интернет-бизнеса</h3></div>
+<div class="award rise" style="--i:3"><p class="k">Бронза · Tagline Awards 2023</p><h3>Лучшая киберспортивная кампания</h3></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="stage"><section id="gaming" class="dark">
+<p class="eyebrow">Геймеры · тариф с игровой валютой</p>
+<h2 class="title">Дарим игровую валюту</h2>
+<div class="row">
+<img loading="lazy" class="shot" src="img/gamer_hero.webp" alt="Первый экран лендинга «Дарим игровую валюту» с персонажами PUBG Mobile, Standoff 2, Kuboom и Mobile Legends" style="width:1000px;height:550px;">
+<div class="stats">
+<div class="stat rise" style="--i:0"><p class="v">550 ₽</p><p class="small">за 30 дней: 30 ГБ, 100 минут и безлимиты на приложения и соцсети</p></div>
+<div class="stat rise" style="--i:1"><p class="v">1 игра</p><p class="small">в месяц на выбор: пакет валюты для PUBG Mobile, Standoff 2, Mobile Legends и других</p></div>
+<div class="stat rise" style="--i:2"><p class="v">+ портал</p><p class="small">доступ к киберспорт-порталу: стримы и турниры</p></div>
+</div>
+</div>
+</section>
+</div>
+<div class="stage"><section id="anime" class="light">
+<img loading="lazy" src="img/anime_m.webp" alt="Мобильная версия аниме-лендинга: «Максимум связи», 399 ₽ за 30 дней" class="shot" style="position:absolute;left:1522px;top:128px;width:270px;height:810px;">
+<div style="width:1250px;">
+<p class="eyebrow">Любители аниме · тариф Максимум</p>
+<h2 class="title">Максимум связи<br>на языке аниме</h2>
+<p class="lead soft" style="margin-top:24px;">«Начни свою арку с Yota»: 50 ГБ, 2000 минут и безлимиты на видео за 399 ₽ на 30 дней</p>
+<img loading="lazy" class="shot" src="img/anime_hero.webp" alt="Первый экран аниме-лендинга с повязкой-стикером и ценой 399 ₽" style="width:1080px;height:450px;margin-top:32px;">
+</div>
+</section>
+</div>
+<div class="stage"><section id="anime-mech" class="light">
+<p class="eyebrow">Аниме · как устроен лендинг</p>
+<h2 class="title">Суперсилы, квиз и эндинг</h2>
+<div class="row" style="gap:48px;">
+<div style="width:820px;">
+<img loading="lazy" class="shot" src="img/anime_sup.webp" alt="Блок «Суперсилы Yota» в стиле манги: 240 ГБ в подарок, ChatGPT Unlimited, возврат денег" style="width:820px;height:558px;">
+<p class="small soft cap">Бонусы тарифа превратили в суперсилы героев-котов</p>
+</div>
+<div style="width:796px;">
+<img loading="lazy" class="shot" src="img/anime_end.webp" alt="Квиз «А ты точно в теме?», баннер «Это эндинг» и хокку перед вопросами и ответами" style="width:796px;height:478px;">
+<p class="small soft cap">Квиз «А ты точно в теме?», хокку и «Это эндинг» вместо обычного подвала</p>
+<div class="tags"><p class="tag">Сугой</p><p class="tag">Даттебайо</p><p class="tag">Начни свою арку</p></div>
+</div>
+</div>
+</section>
+</div>
+<div class="stage"><section id="blink" class="dark">
+<div class="phones" style="position:absolute;left:1040px;top:180px;width:752px;height:720px;">
+<img loading="lazy" class="phone" src="img/blink_a.webp" alt="Первый экран коллаборации Yota × Blink: «Падай на хвост Yota», летающая тарелка и коты в космосе">
+<img loading="lazy" class="phone" src="img/blink_b.webp" alt="Второй экран: 290 ₽ за 30 дней, хвост в подарок и шаги получения хвоста">
+</div>
+<div style="width:860px;">
+<p class="eyebrow">Коллаборация · Yota × Blink</p>
+<h2 class="title">Падай на хвост Yota</h2>
+<p class="lead soft" style="margin-top:28px;">Спецтариф для «блинчиков»: бесконечные ГБ и 2000 минут за 290 ₽ на 30 дней, плюс хвост в подарок</p>
+<div class="bsteps">
+<div class="bstep rise" style="--i:0"><p class="bnum">1</p><p class="body">Закажи сим-карту с новым номером или перенеси свой в Yota</p></div>
+<div class="bstep rise" style="--i:1"><p class="bnum">2</p><p class="body">Укажи номер в аккаунте Blink</p></div>
+<div class="bstep rise" style="--i:2"><p class="bnum">3</p><p class="body">Хвост примагнитится за 7 дней</p></div>
+</div>
+</div>
+</section>
+</div>
+<div class="stage"><section id="final" class="dark">
+<div style="height:824px;display:flex;flex-direction:column;justify-content:center;">
+<p class="eyebrow">Итог</p>
+<h1 class="mega rise" style="font-size:88px;--i:0;">Быстро, чтобы успеть.<br><span class="accent">Смело, чтобы заметили.</span></h1>
+<p class="lead soft rise" style="--i:1;margin-top:48px;width:1300px;">Четыре запуска, три сообщества. Каждый раз свой язык и визуальный мир, но узнаваемая Yota.</p>
+<div class="trio rise" style="--i:2"><p class="chip">Геймеры</p><p class="chip">Аниме</p><p class="chip">Blink</p></div>
+</div>
+</section>
+</div>
+</main>
+<script>
+function fit(){document.querySelectorAll('.stage').forEach(function(s){var w=s.getBoundingClientRect().width,h=Math.round(w*9/16);s.style.height=h+'px';s.style.setProperty('--kx',w/1920);s.style.setProperty('--ky',h/1080);});}
+fit(); window.addEventListener('resize',fit);
+</script>
+</body>
+</html>

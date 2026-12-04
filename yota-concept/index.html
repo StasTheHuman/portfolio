@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yota для зумеров</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  презентация концепта для зумеров: смело, коротко, на «ты», но аккуратно и по фактам из макетов
+   IDEA   страница ведёт себя как само приложение: голубое небо Yota, пузыри ассистента, карточки Пульса
+   PICTURE живые телефоны с настоящими экранами из Figma, 3D-стикеры из Пульса, реплики ассистента
+   COLOUR голубой Yota на всю ширину, белый, оранжевый монетки как акцент, зелёный дракончик для «всё ок»
+   TYPE   Unbounded для заголовков, Onest для текста
+   LAYOUT первый экран: название сверху, веер из трёх телефонов снизу; дальше главы «правило → экран» */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04141f);--soft:light-dark(#eaf7ff,#0a2231);--card:light-dark(#fff,#0f2b3d);--ink:light-dark(#0a1c28,#eaf6ff);--mute:light-dark(#4d6473,#9fbccd);--line:light-dark(#d4ebf8,#173a50);
+--sky:#00a8f0;--sky2:#5cc6f8;--deep:light-dark(#0077c8,#5cc6f8);--or:#ff7a00;--lime:#7cc800;--red:#ff4d3d;--yel:#ffb800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+figure{margin:0}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:Unbounded,Onest,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,50px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.band{padding:clamp(56px,7vw,112px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:60ch;color:var(--mute);margin-top:18px}
+.mute{color:var(--mute)}
+.soft{background:var(--soft)}
+/* phone */
+.ph{border-radius:clamp(26px,3.2vw,42px);border:clamp(5px,.6vw,8px) solid #0b1620;background:#0b1620;overflow:hidden;aspect-ratio:393/852;box-shadow:0 18px 40px -24px rgba(0,40,80,.55);width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cap{font-size:14px;color:var(--mute);margin-top:12px;line-height:1.35}
+.cap b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+/* chat bubbles */
+.bub{background:#fff;color:#0a1c28;border-radius:22px 22px 22px 6px;padding:12px 16px;font-size:15px;line-height:1.4;box-shadow:0 10px 30px -16px rgba(0,40,80,.5);max-width:320px}
+.bub.me{background:var(--sky);color:#fff;border-radius:22px 22px 6px 22px;margin-left:auto}
+.bub small{display:block;font-size:13px;opacity:.65;margin-bottom:2px}
+/* hero */
+.hero{background:linear-gradient(180deg,#00a8f0 0%,#3dbaf6 55%,#8fd6fb 100%);color:#fff;padding-bottom:0;overflow:hidden;position:relative}
+.hero .in{display:grid;gap:22px}
+.brand{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:50%;background:#fff;display:inline-block;box-shadow:inset -6px -6px 0 rgba(0,168,240,.35)}
+.hero h1{font-size:clamp(38px,8.4vw,118px);font-weight:800;max-width:12ch}
+.hero .lead{color:#eaf7ff;max-width:56ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.stage{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);max-width:980px;margin:clamp(20px,3vw,40px) auto 0;padding-top:30px;align-items:end}
+.stage .ph{margin-bottom:-14%}
+.stage .mid{transform:translateY(-6%);z-index:2}
+.stage .l{transform:rotate(-5deg) translateY(4%)}
+.stage .r{transform:rotate(5deg) translateY(4%)}
+.st{position:absolute;z-index:3;width:clamp(64px,10vw,130px);filter:drop-shadow(0 14px 18px rgba(0,50,90,.35))}
+.st1{left:-3%;top:2%}.st2{right:-2%;top:-6%;width:clamp(70px,11vw,140px)}.st3{left:31%;bottom:6%;width:clamp(48px,7vw,90px)}
+.hb{position:absolute;z-index:4}
+.hb1{left:-6%;top:42%}.hb2{right:-8%;top:30%}.hb3{left:38%;top:-4%}
+.hb .bub{font-size:14px;max-width:250px}
+@media(prefers-reduced-motion:no-preference){.hb{animation:pop 9s infinite both}.hb2{animation-delay:3s}.hb3{animation-delay:6s}
+@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.92)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-8px)}}}
+@media(max-width:700px){.hb{display:none}.stage{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+/* nav */
+nav.chips{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.chips .scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto;scrollbar-width:none}
+nav.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--soft)}
+nav.chips a:hover,nav.chips a:focus-visible{background:var(--sky);color:#fff;outline:none}
+/* why */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:40px}
+.col h3{margin-bottom:16px}
+.feed{display:grid;gap:10px}
+.feed .bub{max-width:none;box-shadow:none;border:1px solid var(--line)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:15.5px}
+.goal{margin-top:36px;background:var(--sky);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.goal img{width:clamp(70px,9vw,110px)}
+.goal p{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(18px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em}
+/* principles */
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.pr>div{border-radius:26px;padding:24px;background:var(--card);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.pr>div:nth-child(1){background:var(--sky);color:#fff;border-color:transparent}
+.pr>div:nth-child(2){background:var(--or);color:#fff;border-color:transparent}
+.pr>div:nth-child(3){background:var(--lime);color:#0a1c28;border-color:transparent}
+.pr>div:nth-child(-n+3) p{color:inherit;opacity:.92}
+.pr p{font-size:15.5px;color:var(--mute)}
+/* home */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:clamp(18px,3vw,40px);align-items:start;margin-top:40px}
+.floor{display:grid;gap:14px}
+.floor>div{border-left:4px solid var(--sky);padding:4px 0 4px 16px}
+.floor>div:nth-child(2){border-color:var(--or)}
+.floor p{font-size:15.5px;color:var(--mute);margin-top:6px}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.need span{background:var(--soft);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,260px);gap:clamp(18px,3vw,40px);align-items:center;margin-top:56px;background:var(--soft);border-radius:32px;padding:clamp(20px,3vw,40px)}
+.talk .big{font-size:clamp(22px,2.6vw,32px);font-weight:800;margin-bottom:14px}
+.talk p{font-size:15.5px;color:var(--mute);margin-top:10px}
+.talk .need span{background:var(--card);border:1px solid var(--line)}
+.talk .qt{font-weight:700;color:var(--ink);border-left:4px solid var(--or);padding-left:14px;margin-top:18px}
+.chat{display:grid;gap:8px;background:linear-gradient(180deg,#5cc6f8,#8fd6fb);border-radius:28px;padding:18px}
+.chat .bub{font-size:14.5px;max-width:85%;box-shadow:none}
+.chat .bub.me{background:#0b8fe0}
+.inp{margin-top:6px;background:#fff;color:#7a8b96;border-radius:99px;padding:11px 16px;font-size:14px}
+@media(max-width:980px){.talk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.talk figure{display:none}}
+@media(max-width:700px){.talk{grid-template-columns:minmax(0,1fr)}}
+/* states */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.tabs button{font:600 16px Onest,sans-serif;min-height:48px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px}
+.tabs button i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.lvl{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:start}
+.lvl dl{margin:0;display:grid;gap:16px}
+.lvl dt{font-weight:700;font-size:15px}
+.lvl dd{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.lvl .bub{margin-top:8px;max-width:none;border:1px solid var(--line);box-shadow:none}
+.phrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.phrow>*{scroll-snap-align:start}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.rules p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;font-size:15.5px}
+.rules b{display:block;font-size:16px;margin-bottom:4px}
+/* pulse */
+.pulse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);margin-top:40px;align-items:start}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eq{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:1.15;letter-spacing:-.01em;background:var(--or);color:#fff;border-radius:24px;padding:22px 24px}
+.eq small{display:block;font:500 15px/1.4 Onest,sans-serif;margin-top:8px;opacity:.95;letter-spacing:0}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.kinds>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.kinds p{font-size:15px;color:var(--mute);margin-top:4px}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.offer{background:var(--sky);color:#fff;border-radius:24px;padding:18px;display:grid;gap:10px;align-content:space-between}
+.offer small{font-size:13px;opacity:.85}
+.offer b{font-size:16px;line-height:1.3}
+.offer .bt{display:flex;flex-wrap:wrap;gap:6px}
+.offer .bt span{background:#fff;color:var(--sky);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.offer .bt span+span{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.promo{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px;align-items:center;margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px)}
+.promo ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--mute);font-size:15.5px}
+/* assistant */
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px;scrollbar-width:thin}
+.car>article{flex:0 0 clamp(240px,26vw,290px);scroll-snap-align:start;display:grid;gap:14px;align-content:start}
+.car q{display:block;font-size:15px;color:var(--mute);quotes:none}
+.carnav{display:flex;gap:10px;margin-top:24px}
+.carnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.carnav button:hover,.carnav button:focus-visible{background:var(--sky);border-color:var(--sky);color:#fff;outline:none}
+.cmp{margin-top:56px;overflow-x:auto}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.cmp th,.cmp td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:Unbounded,sans-serif;font-size:16px}
+.cmp td:last-child{background:color-mix(in srgb,var(--sky) 12%,transparent);font-weight:600}
+.cmp th[scope=row]{color:var(--mute);font-weight:600;width:18%}
+/* tariff */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:40px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.notes>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
+.notes .ph{border-width:4px;border-radius:18px}
+.notes p{font-size:15px;color:var(--mute);margin-top:6px}
+/* extras */
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:40px}
+.ex article{display:grid;gap:16px;align-content:start}
+.ex .ph{max-width:280px}
+.ex p{font-size:15.5px;color:var(--mute)}
+/* tone */
+.tone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.tone>div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:10px;align-content:start}
+.tone .bub{margin-top:4px}
+.tone s{color:var(--mute);text-decoration-color:var(--red);text-decoration-thickness:2px}
+.tone p{font-size:15.5px}
+/* final */
+.fin{background:linear-gradient(180deg,#8fd6fb 0%,#00a8f0 100%);color:#fff;text-align:left;position:relative;overflow:hidden}
+.fin .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.fin h2{font-size:clamp(30px,4.4vw,56px);max-width:18ch}
+.fin p{margin-top:18px;font-size:clamp(17px,1.6vw,20px);max-width:58ch;color:#f2fbff}
+.fin .stk{display:flex;gap:6px;align-items:end}
+.fin .stk img{width:clamp(70px,10vw,140px);filter:drop-shadow(0 14px 18px rgba(0,50,90,.35))}
+@media(max-width:980px){.home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home .floor{grid-column:1/-1}.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:minmax(0,1fr)}.pulse,.lvl{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two,.tone,.rules,.ex{grid-template-columns:minmax(0,1fr)}.flow{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(170px,62%);overflow-x:auto;scroll-snap-type:x mandatory}.flow>*{scroll-snap-align:start}.ex .ph{max-width:240px}.fin .in{grid-template-columns:minmax(0,1fr)}.goal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.pr,.kinds,.offers{grid-template-columns:minmax(0,1fr)}.sizes{gap:8px}.promo{grid-template-columns:minmax(0,1fr)}.promo .ph{max-width:220px}.home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div class="brand"><i></i>Yota</div>
+    <h1>Приложение, которое говорит как ты</h1>
+    <p class="lead">Новый концепт мобильного приложения Yota для поколения Z, 14–20 лет. Главная сразу показывает, всё ли в порядке. Вместо меню и справочника с тобой общается ассистент. Вместо рекламных баннеров живёт Пульс Йоты.</p>
+    <div class="tags"><span>Одно сообщение за раз</span><span>Ассистент-друг</span><span>Пульс Йоты</span><span>Тариф подстраивается сам</span><span>Свой стиль</span><span>Напиши, что нужно</span></div>
+    <div class="stage">
+      <img class="st st1" src="img/st_b.webp" alt="">
+      <img class="st st2" src="img/st_dragon.webp" alt="">
+      <img class="st st3" src="img/st_coin.webp" alt="">
+      <div class="hb hb1"><div class="bub"><small>Красный уровень</small>Привет! Вижу, ты остался без связи, это всегда неудобно. Вот быстрый способ пополнить счёт</div></div>
+      <div class="hb hb2"><div class="bub"><small>Зелёный уровень</small>Хэй, у вас всё на высоте: отличное соединение, тариф и даже запас интернета</div></div>
+      <div class="hb hb3"><div class="bub"><small>Жёлтый уровень</small>У тебя осталось меньше 500 МБ. На день-два точно хватит, но лучше подготовиться</div></div>
+      <figure class="ph l"><img src="img/red.webp" alt="Главная в красном состоянии: нет связи, кнопка «Закинуть 150 ₽»"></figure>
+      <figure class="ph mid"><img src="img/green2.webp" alt="Главная в зелёном состоянии с Пульсом Йоты"></figure>
+      <figure class="ph r"><img src="img/yellow.webp" alt="Главная в жёлтом состоянии: подтвердить персональные данные"></figure>
+    </div>
+  </div>
+</header>
+
+<nav class="chips" aria-label="Разделы"><div class="scroll">
+  <a href="#why">Зачем</a><a href="#rules">Принципы</a><a href="#home">Главная</a><a href="#levels">Три уровня</a><a href="#pulse">Пульс Йоты</a><a href="#assistant">Ассистент</a><a href="#tariff">Тариф</a><a href="#more">Свой стиль</a><a href="#tone">Тон</a>
+</div></nav>
+
+<section class="band" id="why">
+  <div class="in">
+    <h2>Приложение было «строгим и простым». Зумеры хотели живое</h2>
+    <p class="lead">Мы разобрали текущее приложение, поговорили с командами бизнеса, изучили исследование аудитории и лучшие решения на рынке. Картина сошлась: приложение работает как счётчик гигабайт, а аудитория ждёт от него эмоций и заботы, но без шума.</p>
+    <div class="two">
+      <div class="col">
+        <h3>Что сказала аудитория</h3>
+        <div class="feed">
+          <div class="bub me">Чувствую вину за бесполезное время онлайн. Ценю приложения, которые помогают быть эффективнее</div>
+          <div class="bub me">Перегруженные интерфейсы и шум не люблю. Минимализм для меня база</div>
+          <div class="bub me">Цепляет персонализация, игры, награды, челленджи и неожиданные эмоции</div>
+          <div class="bub me">Хочу свой контент в привычных форматах: сторис, мемы, статистику про себя</div>
+          <div class="bub me">Пусть Yota станет живее и дружелюбнее, но останется минималистичной</div>
+        </div>
+      </div>
+      <div class="col">
+        <h3>Что нашли в старом приложении</h3>
+        <ul class="list">
+          <li>Нет ничего для вовлечения молодой аудитории: ни геймификации, ни маскота</li>
+          <li>Многие экраны открываются в браузере, появляются лишние скроллы, кнопки действий теряются</li>
+          <li>«Помощь» похожа на справочник, а чат с помощником почти не виден</li>
+          <li>Есть экраны «У нас нет предложений для вас» без объяснения причин</li>
+          <li>Интерфейс не реагирует на действия: нет микроанимаций, тактильного отклика, подтверждений</li>
+          <li>Тон сухой и сложный, рассчитан скорее на взрослых</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goal"><img src="img/st_coin.webp" alt=""><p>Цель: сделать приложение ключевым интерфейсом бренда, где функциональность сочетается с эмоциональной вовлечённостью</p></div>
+  </div>
+</section>
+
+<section class="band soft" id="rules">
+  <div class="in">
+    <h2>Шесть правил, по которым собрано приложение</h2>
+    <p class="lead">Первые три делают Yota узнаваемой. Вторые три держат базу: зумер приходит решить задачу и не должен ждать или путаться.</p>
+    <div class="pr">
+      <div><h3>Не такие, как все</h3><p>Характер бренда через тон общения, визуальные детали и неожиданные фичи, которые приятно удивляют</p></div>
+      <div><h3>Эмоциональное вовлечение</h3><p>Поводы вернуться: игры, микрорадости, дружелюбные реакции на каждое действие</p></div>
+      <div><h3>Индивидуальность и самовыражение</h3><p>Сделать под себя: темы, аватары, контент. Приложение становится частью цифровой идентичности</p></div>
+      <div><h3>Простота и прозрачность</h3><p>Понятно всё: от структуры экранов до расшифровки тарифа и расходов</p></div>
+      <div><h3>Гибкость и адаптивность</h3><p>Приложение подстраивается под ситуацию и даёт подсказку в нужный момент</p></div>
+      <div><h3>Производительность и надёжность</h3><p>Быстро грузится, работает без сбоев и всегда доступно, особенно когда нужно оплатить</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="home">
+  <div class="in">
+    <h2>Главная в два этажа: сверху классика, снизу живой диалог</h2>
+    <p class="lead">Быть «не такими, как все» не значит быть дико креативными. Интерфейс должен оставаться удобным, а сервис надёжным. Поэтому главная делится на две части.</p>
+    <div class="home">
+      <div class="floor">
+        <div><h3>Верхний этаж: дашборд</h3><p>То, за чем приходит большинство. Тап по минутам, гигабайтам, опциям или дате списания раскрывает шторку с подробностями.</p><div class="need"><span>Баланс</span><span>Минуты</span><span>Гигабайты</span><span>Опции</span><span>Когда и сколько спишем</span></div></div>
+        <div><h3>Нижний этаж: живой диалог</h3><p>Здесь уникальность. Сюда приходят предложения и рекомендации, а пользователь сам пишет, что ему нужно. Ассистент отвечает по-дружески, Пульс Йоты приносит пользу и новый опыт. На главной видно одно самое важное сообщение, а не лента уведомлений.</p></div>
+        <div><h3>Минимум шума</h3><p>Чистый минималистичный дизайн оставляет место для персонализации и не отвлекает от главного.</p></div>
+      </div>
+      <figure><div class="ph"><img src="img/green2.webp" alt="Главная: дашборд сверху, Пульс Йоты и сообщение ассистента снизу"></div><figcaption class="cap"><b>Главная</b>Всё хорошо: Пульс и короткое сообщение ассистента</figcaption></figure>
+      <figure><div class="ph"><img src="img/sheet.webp" alt="Шторка с подробным списанием по тарифу"></div><figcaption class="cap"><b>Шторка списания</b>Из чего сложится сумма и когда её спишем</figcaption></figure>
+    </div>
+    <div class="talk">
+      <div>
+        <h3 class="big">Не ищи кнопку. Напиши, что нужно</h3>
+        <p>Нижняя половина главной работает как AI-агент. Не нужно помнить, в каком разделе лежит настройка, и проходить по экранам: достаточно написать или выбрать готовую подсказку. Ассистент сделает сам и не отправит по разделам.</p>
+        <p>Строка «Искать или спросить» одна на всё: поиск, вопрос и действие. Над ней быстрые шаблоны популярных запросов.</p>
+        <div class="need"><span>Пополнить на 300 ₽</span><span>Передать ГБ маме</span><span>История</span></div>
+        <p class="qt">Пользователь забывает про меню. Остаётся только интерфейс-помощник.</p>
+      </div>
+      <div class="chat" aria-label="Пример диалога">
+        <div class="bub me">Привет! Я бы хотела закинуть 150 рублей на свой счёт</div>
+        <div class="bub">Оплата прошла успешно!</div>
+        <div class="bub me">Сколько я трачу гигабайт в месяц?</div>
+        <div class="bub">Специально для тебя собрали инфографику</div>
+        <div class="bub me">Сделай всё тише</div>
+        <div class="bub">Отключил звуки и пуши. Чтобы вернуть назад, просто напиши сюда</div>
+        <div class="inp">+ Искать или спросить</div>
+      </div>
+      <figure><div class="ph"><img src="img/as_remote.webp" alt="Чат: «Скажи, что хочешь сделать» и отключение уведомлений по запросу"></div><figcaption class="cap"><b>Пульт управления</b>«Скажи, что хочешь сделать»</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="levels">
+  <div class="in">
+    <h2>Одно сообщение за раз. Три уровня важности</h2>
+    <p class="lead">Система уведомлений показывает только самое критичное. Остальное прячется в стопку: тап по ней открывает чат со всеми текущими и прошлыми сообщениями. Так мы не спамим и держим фокус на важном.</p>
+    <div class="tabs" role="tablist" aria-label="Уровни">
+      <button role="tab" id="t-red" aria-selected="true" data-k="red"><i style="background:var(--red)"></i>Красный</button>
+      <button role="tab" id="t-yel" aria-selected="false" data-k="yel"><i style="background:var(--yel)"></i>Жёлтый</button>
+      <button role="tab" id="t-grn" aria-selected="false" data-k="grn"><i style="background:var(--lime)"></i>Зелёный</button>
+    </div>
+    <div class="lvl" id="lvl" role="tabpanel" aria-live="polite"></div>
+    <div class="rules">
+      <p><b>Видно одно сообщение</b>Если сообщений несколько, они собираются в стопку. Тап по стопке открывает чат.</p>
+      <p><b>Внутри чата порядок</b>Сверху самые важные красные алерты, ниже жёлтые.</p>
+      <p><b>Решил проблему, сообщение ушло</b>С главной оно исчезает (в чате остаётся), а на его месте появляется Пульс Йоты или новое сообщение.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pulse">
+  <div class="in">
+    <h2>Пульс Йоты вместо рекламных баннеров</h2>
+    <p class="lead">Блок с акциями, персональными предложениями, новостями, советами и играми. Его задача не продать, а дать конкретную пользу и эмоцию.</p>
+    <div class="pulse">
+      <div>
+        <div class="eq">Полезно = актуально + своевременно<small>Предложение совпадает с текущей потребностью и появляется именно тогда, когда оно нужно. Например, трафик на исходе, и Пульс предлагает пакет.</small></div>
+        <div class="kinds">
+          <div><h3>Выгода</h3><p>Персональные акции, «подборка дня», «только для тебя сегодня»</p></div>
+          <div><h3>Про себя</h3><p>Инфографика трат и поведения, следом персональные советы</p></div>
+          <div><h3>Что нового</h3><p>Live-индикатор новых фич, новости и инсайты компании</p></div>
+          <div><h3>Игры</h3><p>Челленджи, розыгрыши, мини-тесты: угадай страну по коду и выиграй ГБ</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="sizes">
+          <figure><div class="ph"><img src="img/pulse_s.webp" alt="Пульс размера S"></div><figcaption class="cap"><b>S</b>Есть одна или несколько проблем</figcaption></figure>
+          <figure><div class="ph"><img src="img/pulse_m.webp" alt="Пульс размера M"></div><figcaption class="cap"><b>M</b>Всё ок, есть статусное или развлекательное сообщение</figcaption></figure>
+          <figure><div class="ph"><img src="img/pulse_l.webp" alt="Пульс размера L"></div><figcaption class="cap"><b>L</b>Всё ок и сообщений нет, или проблема только что решена</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="offers">
+      <div class="offer"><small>Заканчивается интернет</small><b>Осталось меньше 500 МБ. Дополнительный 1 ГБ за 50 ₽ до конца месяца</b><div class="bt"><span>Подключить</span><span>Не интересно</span></div></div>
+      <div class="offer"><small>Собрался за границу</small><b>Будешь в Турции? Интернет за границей от 100 ₽ в день</b><div class="bt"><span>Подключить</span><span>Не интересно</span></div></div>
+      <div class="offer"><small>День рождения</small><b>Вы с нами уже 2 года, спасибо! 5 ГБ в подарок</b><div class="bt"><span>Подключить</span><span>Не интересно</span></div></div>
+      <div class="offer"><small>Итоги месяца</small><b>Итоги мая готовы: смотри траты и советы, как их оптимизировать</b><div class="bt"><span>Посмотреть</span><span>Не интересно</span></div></div>
+    </div>
+    <p class="cap">Примеры сценариев из концепции блока. «Не интересно» тоже персонализация: такое больше не покажем.</p>
+    <div class="promo">
+      <div class="ph"><img src="img/promo_tag.webp" alt="Промо в Пульсе с тегом «в тренде»"></div>
+      <div>
+        <h3>Как уместить промо и не уронить доверие</h3>
+        <ul>
+          <li>В блоке не больше одного промо</li>
+          <li>Промо всегда помечено рубрикой: «Сейчас в тренде», «Выгодно». Пользователь понимает, что это промо, и не перестаёт доверять остальному</li>
+          <li>Срочное и важное приходит отдельным поп-апом по событию</li>
+          <li>Вместо абстрактного «для тебя» объясняем, почему именно это: поведение, история, контекст</li>
+          <li>В красном состоянии промо нет совсем: только проблема и кнопка, которая её решает</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="assistant">
+  <div class="in">
+    <h2>Ассистент: друг-советчик, а не чат-бот</h2>
+    <p class="lead">Он предупреждает о проблемах до того, как они станут критичными, решает рутину за тебя и реагирует на твои действия. Ассистент превращает поддержку из «последнего шага» в проактивного помощника.</p>
+    <div class="car" id="car" tabindex="0" aria-label="Сценарии ассистента"></div>
+    <div class="carnav"><button type="button" id="prev" aria-label="Назад">←</button><button type="button" id="next" aria-label="Вперёд">→</button></div>
+    <div class="cmp">
+      <h3 style="margin-bottom:14px">Два ассистента, два характера</h3>
+      <table>
+        <thead><tr><th></th><th>МегаФон</th><th>Yota</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Метафора</th><td>AI-агент поверх интерфейса, «карманный эксперт» по требованию</td><td>Человечный собеседник внутри ленты, «друг-советчик» всегда рядом</td></tr>
+          <tr><th scope="row">Где живёт</th><td>Полноэкранный оверлей поверх любого экрана</td><td>Чат-бабблы, аккуратно встроенные в карточки и списки</td></tr>
+          <tr><th scope="row">Как появляется</th><td>По кнопке в таббаре или в особых сценариях</td><td>Плавно, в нужном блоке, при каждом важном событии: смена тарифа, низкий баланс</td></tr>
+          <tr><th scope="row">Что выдаёт</th><td>Выжимку экрана и стек кнопок-действий</td><td>Короткие реплики с эмодзи, иногда несколько сообщений подряд</td></tr>
+          <tr><th scope="row">Ценность</th><td>Быстро закрыть задачу</td><td>Помочь разобраться, научить, создать ощущение заботы</td></tr>
+          <tr><th scope="row">Метрика</th><td>Доля успешно завершённых действий за сессию</td><td>NPS и CSI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tariff">
+  <div class="in">
+    <h2>Тариф, который предлагает улучшить себя сам</h2>
+    <p class="lead">Экран тарифа остаётся чистым и понятным, а уникальность в другом: приложение само находит, где можно сэкономить, и объясняет, почему предлагает именно это. Из «панели управления» тариф превращается в живой разговор.</p>
+    <div class="flow">
+      <figure><div class="ph"><img src="img/opt_improve.webp" alt="Кнопка «Улучшите свой тариф»"></div><figcaption class="cap"><b>Кнопка появляется, когда есть что улучшить</b>В остальное время её нет</figcaption></figure>
+      <figure><div class="ph"><img src="img/opt_scan.webp" alt="Экран сканирования тарифа"></div><figcaption class="cap"><b>«Сканируем звёзды»</b>Анализируем трафик, минуты, СМС, услуги и расходы за последние 3 месяца</figcaption></figure>
+      <figure><div class="ph"><img src="img/opt_done.webp" alt="Готовый оптимизированный тариф"></div><figcaption class="cap"><b>Саммери изменений</b>Можно подключить сразу или нажать «Подробнее»</figcaption></figure>
+      <figure><div class="ph"><img src="img/opt_apps2.webp" alt="Онбординг с объяснением изменений"></div><figcaption class="cap"><b>Объясняем каждый шаг</b>«Вам часто не хватает ГБ, поэтому увеличили их до 7»</figcaption></figure>
+    </div>
+    <div class="notes">
+      <div><div class="ph"><img src="img/tariff.webp" alt="Экран тарифа"></div><div><h3>Сначала главное</h3><p>Карточка показывает ключевой факт, детали открываются по тапу. Нет визуальной перегрузки, но глубина остаётся для тех, кому она нужна.</p></div></div>
+      <div><div class="ph"><img src="img/tariff_plan.webp" alt="Настройка тарифа с суммой и датой"></div><div><h3>Никаких сюрпризов</h3><p>Итоговая сумма и дата списания стоят рядом с кнопкой оплаты. Прямой ответ на страх «спишут больше, чем ожидал».</p></div></div>
+      <div><div class="ph"><img src="img/new_badge.webp" alt="Бейдж NEW у новой функции"></div><div><h3>NEW живёт две недели</h3><p>У совсем новой функции маленький бейдж. Через две недели он исчезает, лишнего не остаётся.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="more">
+  <div class="in">
+    <h2>Свой стиль, лёгкий старт, меньше вкладок</h2>
+    <div class="ex">
+      <article><div class="ph"><img src="img/custom.webp" alt="Главная в кастомной теме"></div><h3>Темы под эстетику</h3><p>Готовые темы по трендам: «Cybercore» с неоновыми иконками и тёмным фоном или «Angelcore» с пастелью и мягкой типографикой. Темы обновляются, новые можно открывать за бонусы. Свои картинки загрузить нельзя, только пресеты: так интерфейс не сломается.</p></article>
+      <article><div class="ph"><img src="img/steps.webp" alt="Экран перехода нового абонента"></div><h3>Новичкам и тем, кто переходит</h3><p>Главная показывает шаги перехода, например доставку SIM-карты, и Пульс Йоты, чтобы будущему абоненту было интересно уже сейчас. Тут же вход в реферальную программу.</p></article>
+      <article><div class="ph"><img src="img/tab10.webp" alt="Альтернативный таббар из трёх разделов"></div><h3>Альтернативный таббар</h3><p>Три раздела: главная, тариф, деньги. Чат открывается с кнопки «Искать» на главной и с иконки на внутренних экранах, а «Услуги» переезжают в «Тариф». Архитектура та же, экран чище.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tone">
+  <div class="in">
+    <h2>Говорим как свои</h2>
+    <p class="lead">Желаемый тон: понятный зумерам язык для тех, кто не такой, как все. Бренд как старший товарищ, а не официальное лицо. Без рекламы в лоб и громких заголовков: поколение Z быстро считывает, когда ему пытаются агрессивно продать.</p>
+    <div class="tone">
+      <div><h3>Обращаемся на «ты»</h3><p>Или обходимся без прямого обращения. О себе бренд говорит «мы».</p><div class="bub">Отлично пополнил баланс! Теперь точно хватит на весь месяц :)</div></div>
+      <div><h3>Убираем канцелярит</h3><p><s>Думаем, что…</s> → Мы заметили, что…<br><s>пожалуйста</s> → просто убираем</p><div class="bub">Круто! Ты подключил пакет «Безлимитный Twitch». Готов стримить?</div></div>
+      <div><h3>Не пугаем, а предупреждаем</h3><p>Подсказки и алерты без отпугивающих слов. Сразу говорим, что сделать.</p><div class="bub">Что-то не так. Проверь это, или я могу сделать это за тебя</div></div>
+      <div><h3>Признаём ошибки</h3><p>Зумеры ценят, когда бренд честно говорит о сбое и объясняет, как с ним справиться.</p><div class="bub">Связь нестабильна, но скоро всё починим!</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band fin">
+  <div class="in">
+    <div>
+      <h2>Из счётчика гигабайт в продукт, к которому хочется возвращаться</h2>
+      <p>Персонализация, ассистент и Пульс Йоты усиливают связь бренда с аудиторией. Прозрачная главная и честные пояснения снижают тревожность и нагрузку на поддержку. Каждая идея работает на позиционирование «Не такие, как все».</p>
+    </div>
+    <div class="stk"><img src="img/st_coin.webp" alt=""><img src="img/st_dragon.webp" alt=""><img src="img/st_b.webp" alt=""></div>
+  </div>
+</section>
+
+<script>
+{
+const L={
+red:{t:'Красный: критическая проблема',has:'Закончились интернет и деньги, нельзя позвонить. Неудачное списание. Роуминг. Подозрительная активность.',ai:'Быстро предлагает простое решение и убирает шум. На экране только проблема и кнопка, которая её решает.',say:'Привет! Вижу, ты остался без связи, это всегда неудобно. Вот быстрый способ пополнить счёт. Кнопка: Закинуть 150 ₽',after:'«Слушай, может настроим автооплату или напоминания, чтобы больше не попадать в такую ситуацию?» или «Готово! Всё работает стабильно. Время посмотреть, что у нас новенького»',ph:[['red','Проблема на главной'],['red_stack','Несколько алертов в стопке'],['red_chat','Тап по стопке: чат'],['solved','Решили: вернулся Пульс']]},
+yel:{t:'Жёлтый: требует внимания',has:'Мало денег, трафика или минут. Нужно внести данные. Сбой в работе сервиса. Ответ поддержки. Изменения в тарифе или условиях.',ai:'Указывает на возможную проблему и предлагает простые шаги. Не пугает, а предупреждает с заботой. Превью Пульса Йоты остаётся на экране.',say:'Привет! У тебя осталось меньше 500 МБ трафика. На день-два точно хватит, но лучше подготовиться. Кнопки: Купить 3 ГБ за 50 ₽ и Узнать, куда уходит трафик',after:'Сообщение уходит с главной, остаётся Пульс Йоты или Пульс с сообщением, что всё хорошо.',ph:[['yellow','Сообщение и мини-Пульс'],['yellow_stack','Стопка сообщений'],['yellow_preview','Тап по превью Пульса'],['yellow_chat','Чат: красные выше жёлтых']]},
+grn:{t:'Зелёный: всё отлично',has:'Хороший баланс, всё работает стабильно.',ai:'Даёт мелкие полезные советы, рассказывает о новых сервисах через Пульс Йоты. Иногда небольшая развлекательная вставка: факт дня, мини-опрос, шутка про связь.',say:'Хэй, у вас всё на высоте: отличное соединение, тариф и даже запас интернета',after:'«Небольшой факт: самый длинный звонок в мире длился 54 часа»',ph:[['green','Пульс Йоты на весь экран'],['green2','Пульс и сообщение ассистента'],['solved2','После решённой проблемы']]}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('lvl');
+const show=k=>{const d=L[k];
+box.innerHTML=`<dl><div><h3>${esc(d.t)}</h3></div><div><dt>Что сюда попадает</dt><dd>${esc(d.has)}</dd></div><div><dt>Как ведёт себя ассистент</dt><dd>${esc(d.ai)}</dd><div class="bub">${esc(d.say)}</div></div><div><dt>Потом</dt><dd>${esc(d.after)}</dd></div></dl><div class="phrow">${d.ph.map(p=>`<figure><div class="ph"><img src="img/${p[0]}.webp" alt="${esc(p[1])}" loading="lazy"></div><figcaption class="cap">${esc(p[1])}</figcaption></figure>`).join('')}</div>`;
+document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+box.setAttribute('aria-labelledby',document.querySelector(`.tabs button[data-k=${k}]`).id)};
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.dataset.k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.k)}})});
+show('red');
+const A=[
+['as_info','Советы в моменте','Анализирует поведение и подсказывает прямо на главной: «Через 3 дня будет списание, на счету недостаточно средств, пополни заранее». Принять можно одним тапом.'],
+['as_guide','Проводник по новому','Дружелюбно рассказывает о новых функциях, выгодных тарифах и опциях, которые ты ещё не пробовал. Через короткие диалоги и микро-обучение.'],
+['as_emo3','Эмоции на действия','Комментирует подключения, смену тарифа и пополнения коротко, весело и с поддержкой: «Хороший выбор тарифа, идеально подойдёт для твоих задач!»'],
+['as_sos','Режим SOS','Видит, что сессия нестабильна или услуга не включается, и сам предлагает помощь: переподключить сеть, очистить кэш или передать оператору уже с логами.'],
+['as_again','«Сделай как в прошлый раз»','«Пополнить на 300 ₽, как неделю назад?» или «Хочешь снова передать гиг маме?» Минимум действий, максимум эффекта.'],
+['as_forme','«Сделай это за меня»','Пишешь «Сделай всё тише», и звуки с пушами выключены. «Почини сеть» запускает диагностику. Без лишних «вы точно уверены?»'],
+['as_bg','Ассистент в фоне','Если долго сидишь на одном экране, мягко спрашивает: «Хочешь помощь по этому разделу?» Лёгкое вмешательство вместо надоедливой нотификации.'],
+['as_remote','Пульт управления','«Скажи, что хочешь сделать»: отключить уведомления, включить безлимит на музыку, проверить баланс. Всё делает сам, не отправляя по разделам.'],
+['as_back','Вернуться','«Хочешь вернуться к тому, что ты делал?» Ассистент держит нить и возвращает на тот же шаг с сохранённым контекстом.'],
+['as_changed','Что изменилось','После обновления или перехода на новый тариф показывает «было → стало»: убрали услугу, добавили гигабайты, изменилась стоимость.']];
+const car=document.getElementById('car');
+car.innerHTML=A.map(a=>`<article><div class="ph"><img src="img/${a[0]}.webp" alt="${esc(a[1])}" loading="lazy"></div><h3>${esc(a[1])}</h3><q>${esc(a[2])}</q></article>`).join('');
+const step=d=>{const w=car.querySelector('article').getBoundingClientRect().width+18;car.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>

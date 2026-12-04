@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МегаФон: стрим Design Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  кейс дизайн-лида: спокойно, по делу, цифры и формулировки из рабочих материалов стрима
+   IDEA   страница устроена как сама модель DX: цели бизнеса → инструменты команды → инструменты → зрелость, как аудит «было → цель»
+   PICTURE шкалы зрелости трёх уровней матрицы инструментов: сплошная часть — было, контур — цель 2025
+   COLOUR графит и белый, зелёный МегаФона для целевого состояния, шкала оценок 0–3 из исходной матрицы (красный → зелёный)
+   TYPE   Golos Text, как в остальных кейсах МегаФона
+   LAYOUT заголовок и шкалы на графите, итоги, затем главы в порядке метода и результаты таблицами по столбцам */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1c1c);--soft:light-dark(#f2f3f2,#252627);--ink:light-dark(#1b1d1c,#f1f2f1);--mute:light-dark(#5f6562,#a5aaa7);--line:light-dark(#e1e4e2,#363739);--g:#00b956;--gt:light-dark(#00843d,#3ddc84);--gr:#202221;--gr2:#2b2d2c;--s0:#ff5c5c;--s1:#f5901a;--s2:#f2c230;--s3:#00b956}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}p{margin:0}ul{margin:0;padding:0}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,66px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:62ch}
+.mute{color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:start;margin-bottom:clamp(28px,4vw,52px)}
+.head .lead{display:grid;gap:12px}
+.nums{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums em{font-style:normal;color:var(--mute);margin:0 2px}
+.nums b{color:var(--gt)}
+/* hero */
+.hero{background:var(--gr);color:#f3f4f3}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(28px,5vw,72px);row-gap:0;align-items:start}
+.hero .ttl{grid-column:1;grid-row:1}.hero .top>.lead{grid-column:1;grid-row:2}.hero .pic{grid-column:2;grid-row:2;margin-top:24px}
+.hero .kick{font-size:15px;color:#9ea4a1;margin-bottom:22px}
+.hero .lead{color:#c9cdcb;margin-top:24px;display:grid;gap:12px}
+.hero .lead b{color:#fff;font-weight:600}
+.pic{background:var(--gr2);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:26px}
+.pic .cap{font-size:15px;color:#a9aeab;line-height:1.4}
+.pic .cap b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.lv{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:18px;align-items:center}
+.lvh b{display:block;font-size:17px}
+.lvh span{font-size:13px;color:#9ea4a1}
+.trk{position:relative;height:34px;border-radius:10px;background:repeating-linear-gradient(90deg,#3a3c3b 0 1px,transparent 1px 10%) ,#262827}
+.trk .tgt{position:absolute;inset:0 auto 0 0;border:2px dashed var(--g);border-radius:10px}
+.trk .fill{position:absolute;inset:0 auto 0 0;background:#6f7572;border-radius:10px}
+.trk .goal{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--g);border-radius:2px}
+.lvn{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d6d9d7}
+.lvn em{font-style:normal;color:#7d8380;margin:0 6px}
+.lvn .g{color:#3ddc84}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#a9aeab}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:clamp(36px,5vw,64px);border-radius:24px;overflow:hidden;background:#3a3c3b}
+.kpi div{background:var(--gr);padding:22px 24px 24px}
+.kpi b{display:block;font-size:clamp(36px,4.4vw,56px);line-height:1;font-weight:800;color:#3ddc84;letter-spacing:-.02em;white-space:nowrap}
+.kpi strong{display:block;margin-top:14px;font-size:17px;font-weight:600;color:#fff}
+.kpi span{display:block;font-size:14px;color:#a9aeab;margin-top:2px}
+.kpih{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:clamp(48px,6vw,80px);color:#a9aeab;font-size:15px}
+.kpih h2{color:#fff;font-size:clamp(26px,3vw,36px)}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gc{background:var(--bg);border-radius:24px;padding:clamp(20px,2.4vw,28px);display:grid;gap:18px;align-content:start}
+.gc h3{font-size:22px}
+.gc .sg{background:none;padding:0;border-radius:0;gap:8px}
+.gc .sg+.sg{border-top:1px solid var(--line);padding-top:16px}
+.gc .sgn{font-weight:600;font-size:16px}
+.gc .chips span{padding:5px 12px;background:var(--soft);border-color:transparent}
+.pull{font-size:clamp(17px,1.4vw,19px);line-height:1.5;font-weight:600;border-left:3px solid var(--g);padding-left:18px}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lvls .lvlh{background:var(--soft);border-radius:24px;padding:clamp(20px,2.4vw,28px)}
+.lvls .lvlh small{font-size:14px;color:var(--mute)}
+.next.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.final .lead{color:#c9cdcb}
+/* definition + influence */
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:clamp(36px,5vw,64px)}
+.zone{background:var(--soft);border-radius:22px;padding:22px 24px;display:grid;gap:8px;align-content:start}
+.zone p{color:var(--mute);font-size:16px}
+.flow{display:grid;justify-items:center;gap:0;background:var(--soft);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.node{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:12px 26px;font-weight:600;text-align:center}
+.arr{width:2px;height:26px;background:var(--g);position:relative}
+.arr::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top:7px solid var(--g);border-bottom:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.trio div{display:grid;place-items:center;min-height:64px;background:light-dark(var(--gr),#323435);color:#fff;border:1px solid light-dark(transparent,#45484a);border-radius:20px;padding:16px 18px;text-align:center}
+.trio b{display:block;font-size:17px}
+.trio span{display:block;font-size:13px;color:#b8bdba;margin-top:4px}
+.node.acc{background:var(--g);border-color:var(--g);color:#06210f}
+.node.dash{background:transparent;border:2px dashed var(--mute)}
+.arr.d{background:repeating-linear-gradient(var(--mute) 0 5px,transparent 5px 9px)}
+.arr.d::after{border-top-color:var(--mute)}
+/* method */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none}
+.steps li{background:var(--bg);border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start;position:relative}
+.steps li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:22px;color:var(--gt);font-weight:700}
+.steps .n{font-size:clamp(34px,3.6vw,46px);font-weight:800;line-height:1;color:var(--gt);letter-spacing:-.02em}
+.steps p{font-size:15px;color:var(--mute)}
+.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.src div{border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:8px;background:var(--bg)}
+.src small{font-size:14px;font-weight:600;color:var(--gt)}
+.src p{font-size:16px;color:var(--mute)}
+.pipe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.pipe span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+.pipe i{font-style:normal;color:var(--gt);font-weight:700}
+.pipe .ch{background:var(--gr);color:#fff;border-color:var(--gr)}
+/* goals */
+.goal{border-top:1px solid var(--line)}
+.goal:last-child{border-bottom:1px solid var(--line)}
+.goal summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 150px 28px;gap:20px;align-items:center;padding:20px 4px;min-height:44px}
+.goal summary::-webkit-details-marker{display:none}
+.goal summary:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:8px}
+.gn{font-size:clamp(18px,1.7vw,21px);font-weight:700;line-height:1.25}
+.goal .nums{font-size:18px;text-align:right}
+.tog{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative}
+.tog::before,.tog::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:var(--ink)}
+.tog::after{transform:rotate(90deg);transition:transform .2s}
+.goal[open] .tog::after{transform:rotate(0)}
+.mb{position:relative;height:12px;border-radius:6px;background:var(--soft)}
+.mb span{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#9aa09d}
+.mb .t{width:3px;margin-left:-1.5px;top:-5px;bottom:-5px;background:var(--g);border-radius:2px}
+.sgs{display:grid;gap:12px;padding:0 4px 24px}
+.sg{background:var(--soft);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.sgh{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;padding:5px 6px 5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:inline-flex;gap:8px;align-items:center}
+.chips i{font-style:normal;font-weight:700;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#1b1d1c}
+.c0 i{background:var(--s0)}.c1 i{background:var(--s1)}.c2 i{background:var(--s2)}.c3 i{background:var(--s3)}
+.hint{font-size:14px;color:var(--mute);margin-top:16px}
+/* matrix */
+.lvl{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2.25fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--line)}
+.lvlh{display:grid;gap:8px;align-content:start}
+.lvlh .big{font-size:24px;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.mx td:first-child{font-weight:600;width:34%}
+.mx td:nth-child(2){width:120px}
+.mx tr:not(.f) td{color:var(--mute)}
+.mx tr:not(.f) td:first-child{font-weight:500}
+.dots{display:inline-flex;gap:5px;vertical-align:middle}
+.dots i{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);display:block}
+.dots i.on{background:var(--ink);border-color:var(--ink)}
+.dots i.tg{border:2px solid var(--g);background:color-mix(in srgb,var(--g) 18%,transparent)}
+.mlg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.mlg .dots{margin-right:8px}
+/* tables */
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.it td:first-child{font-weight:700;width:40%}
+.it td:nth-child(2){color:var(--mute)}
+.pr td{padding-top:18px;padding-bottom:18px}
+.pr td:first-child{width:22%}
+.pr td:nth-child(2){width:36%;color:var(--mute)}
+.pr li,.pc li{list-style:none;position:relative;padding-left:22px;margin-bottom:6px}
+.pr li::before,.pc li::before{content:"↳";position:absolute;left:0;color:var(--gt);font-weight:700}
+.pc td:first-child{font-weight:600;width:40%}
+/* detail blocks */
+.blk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.blk:first-of-type{border-top:0;padding-top:0}
+.blk .txt{display:grid;gap:14px}
+.blk .txt p{color:var(--mute)}
+.shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shots2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.shot.dk{background:#1e1e1e;border-color:#333}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.fields{display:flex;flex-wrap:wrap;gap:8px}
+.fields span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--g);color:#06210f}
+.chg{display:grid;gap:12px;list-style:none}
+.chg li{background:var(--soft);border-radius:16px;padding:14px 16px;font-size:16px}
+.chg li small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.stat{display:flex;gap:16px;align-items:baseline;background:var(--soft);border-radius:16px;padding:14px 18px}
+.stat b{flex:none;font-size:34px;line-height:1;font-weight:800;color:var(--gt);white-space:nowrap}
+.map td:first-child{font-weight:600}
+.map td:last-child{color:var(--gt);font-weight:600}
+/* strategy */
+.dark{background:var(--gr);color:#f3f4f3}
+.dark .mute,.dark .lead{color:#b9bebb}
+.dark .shot{border-color:#3a3c3b}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;border-radius:22px;overflow:hidden;background:#3a3c3b;margin-top:24px}
+.vs div{background:var(--gr2);padding:12px 18px;font-size:16px}
+.vs .h{font-weight:700;font-size:15px;color:#9ea4a1;background:var(--gr)}
+.vs .h.g{color:#3ddc84}
+.vs div:nth-child(even):not(.h){color:#fff;font-weight:600}
+.shift{display:grid;gap:10px;margin-top:24px}
+.shift div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:8px}
+.shift span{padding:12px 16px;border-radius:14px;background:#2f3231;font-weight:600;text-align:right}
+.shift b{padding:12px 16px;border-radius:14px;background:var(--g);color:#06210f}
+.shift i{font-style:normal;color:#3ddc84;text-align:center;font-weight:700}
+.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:clamp(24px,3vw,36px)}
+.road>div{display:grid;gap:8px;align-content:start}
+.road .q{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;width:fit-content;background:#3a3c3b;color:#d6d9d7}
+.road .q.done{background:var(--g);color:#06210f}
+.road .q.wip{background:#f5901a;color:#2a1500}
+.road .card{background:#2f3231;border-radius:16px;padding:14px;font-weight:700;line-height:1.25;min-height:96px}
+.road .card.as{background:#24374a}
+.road .card.tb{background:var(--g);color:#06210f}
+.road ul{list-style:none;display:grid;gap:6px}
+.road li{font-size:14px;line-height:1.3;color:#c9cdcb;background:#262827;border-radius:10px;padding:8px 10px}
+.formula{margin-top:clamp(24px,3vw,36px);background:var(--gr2);border-radius:22px;padding:22px 24px;font-size:clamp(17px,1.7vw,21px);line-height:1.5}
+.formula u{text-decoration:none;color:#3ddc84;font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.next div{background:var(--soft);border-radius:22px;padding:22px}
+.next b{display:block;font-size:18px;margin-bottom:6px}
+.next p{color:var(--mute);font-size:16px}
+.wide{margin-top:clamp(24px,3vw,40px)}
+.pilots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pilots div{background:var(--bg);border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start}
+.pilots .yr{font-size:13px;font-weight:700;color:var(--gt)}
+.pilots p{font-size:15px;color:var(--mute)}
+.eq td:first-child{color:var(--mute);width:18%;font-size:15px}
+.eq td:nth-child(2){font-weight:700;width:30%}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cl div{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.cl span{font-size:14px;color:var(--mute);line-height:1.4}
+.hire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.hire>div{background:var(--bg);border-radius:22px;padding:24px;display:grid;gap:10px;align-content:start}
+.hire p{color:var(--mute);font-size:16px}
+.pts{list-style:none;display:grid;gap:8px}
+.pts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;font-size:15px}
+.pts span{color:var(--mute)}
+.dark .formula{margin-top:8px}
+@media(max-width:1000px){.road{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2)::after{display:none}}
+@media(max-width:860px){.hero .top>*{grid-column:auto!important;grid-row:auto!important}.hero .pic{margin-top:32px}.next.two,.pilots{grid-template-columns:repeat(2,minmax(0,1fr))}.hire{grid-template-columns:minmax(0,1fr)}.hero .top,.head,.blk,.lvl{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.zones,.next{grid-template-columns:minmax(0,1fr)}.goal summary{grid-template-columns:minmax(0,1fr) 128px 28px}.goal .mb{display:none}}
+@media(max-width:600px){table{font-size:14px}td{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:13px;font-weight:500}.stack td:empty{display:none}
+.lv{grid-template-columns:minmax(0,1fr) auto}.lv .trk{grid-column:1/-1;grid-row:2}.trio,.src,.shots2,.vs{grid-template-columns:minmax(0,1fr)}.vs .h:nth-child(2){display:none}.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.shift div{grid-template-columns:minmax(0,1fr)}.shift span{text-align:left}.shift i{display:none}.kpi{grid-template-columns:minmax(0,1fr)}.goal summary{grid-template-columns:minmax(0,1fr) 28px}.goal .nums{grid-column:1;grid-row:2;text-align:left}.goal .tog{grid-row:1/3;grid-column:2}.sgh{flex-direction:column;gap:2px}.kpih{flex-direction:column}.gl,.lvls{grid-template-columns:minmax(0,1fr)}.pilots,.cl{grid-template-columns:minmax(0,1fr)}.pts li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){.tog::after{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<div class="top">
+<div class="ttl">
+<p class="kick">МегаФон · стрим Design Experience · 2025</p>
+<h1>DX: организационный долг дизайн-команды</h1>
+</div>
+<div class="lead">
+<p>По аналогии со стримом UX-долга мы завели отдельный стрим для долга <b>внутри самой дизайн-функции</b>: процессов дизайн-отдела, кросс-функционального взаимодействия и опыта сотрудников, от найма и адаптации до дизайн-ревью и карьерного роста.</p>
+<p>Первые DX-задачи появились ещё в 2023–2024 годах как пилотные проекты. В 2025 году мы оформили их в системный стрим и начали с диагностики: что бизнесу нужно от дизайна, какие практики команды это обеспечивают, какие инструменты нужны и насколько они развиты.</p>
+</div>
+<figure class="pic">
+<figcaption class="cap"><b>Зрелость дизайн-команды по матрице инструментов</b>32 инструмента в трёх уровнях, оценка каждого от 0 до 3. Было на старте и цель на 2025 год.</figcaption>
+<div class="lv"><div class="lvh"><b>Оперативный</b><span>9 инструментов</span></div>
+<div class="trk"><span class="fill" style="width:48.1%"></span><span class="goal" style="left:81.5%"></span><span class="tgt" style="width:81.5%"></span></div>
+<div class="lvn"><b>48,1%</b><em>→</em><b class="g">81,5%</b></div></div><div class="lv"><div class="lvh"><b>Тактический</b><span>11 инструментов</span></div>
+<div class="trk"><span class="fill" style="width:63.6%"></span><span class="goal" style="left:78.8%"></span><span class="tgt" style="width:78.8%"></span></div>
+<div class="lvn"><b>63,6%</b><em>→</em><b class="g">78,8%</b></div></div><div class="lv"><div class="lvh"><b>Стратегический</b><span>12 инструментов</span></div>
+<div class="trk"><span class="fill" style="width:27.8%"></span><span class="goal" style="left:47.2%"></span><span class="tgt" style="width:47.2%"></span></div>
+<div class="lvn"><b>27,8%</b><em>→</em><b class="g">47,2%</b></div></div>
+<div class="legend"><span><i style="background:#6f7572"></i>было</span><span><i style="border:2px dashed #00b956"></i>цель 2025</span></div>
+</figure>
+</div>
+<div class="kpih"><h2>Итоги 2025</h2></div>
+<div class="kpi"><div><b>↓75%</b><strong>Design bug rate</strong><span>январь 2025 → январь 2026</span></div><div><b>↓27%</b><strong>Cycle Time</strong><span>выше скорость согласований и решений</span></div><div><b>4×</b><strong>Быстрее онбординг</strong><span>в среднем 4 недели → 1 неделя</span></div><div><b>↑84%</b><strong>Удовлетворённость дизайн-ревью</strong><span>+36 п.п. к началу года</span></div><div><b>↑92,9%</b><strong>Happy Index</strong><span>вовлечённость команды выросла</span></div><div><b>120+</b><strong>Статей в базе знаний</strong><span>с нуля за 2025 год</span></div></div>
+</div>
+</header>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Что мы называем DX</h2>
+<div class="lead"><p>DX-задачи улучшают процессы и опыт работы как внутри дизайн-отдела, так и на стыке с продуктом, аналитикой и разработкой. Развивая дизайн-процессы, мы в итоге влияем на бизнес-метрики и пополняем кредит доверия бизнеса к дизайну.</p></div>
+</div>
+<div class="zones">
+<div class="zone"><h3>Процессы дизайн-отдела</h3><p>Флоу задач, дизайн-ревью, стандарты файлов, документация и база знаний</p></div>
+<div class="zone"><h3>Кросс-функциональные процессы</h3><p>Постановка задач, передача макетов в аналитику и разработку, контроль качества реализации</p></div>
+<div class="zone"><h3>Опыт сотрудников</h3><p>Найм и адаптация, развитие и карьерный рост, коммуникация и обмен знаниями</p></div>
+</div>
+<figure class="flow" aria-label="Схема влияния DX-задач на метрики">
+<div class="node">DX-задачи</div><div class="arr"></div>
+<div class="node">Процессы и команда</div><div class="arr"></div>
+<div class="trio">
+<div><b>Качество продукта</b></div>
+<div><b>Скорость выхода</b></div>
+<div><b>Усиление HR-бренда</b></div>
+</div><div class="arr"></div>
+<div class="node acc">Аудитория и прибыль</div><div class="arr d"></div>
+<div class="node dash">Кредит доверия бизнеса</div>
+</figure>
+</div>
+</section>
+
+<section class="band soft">
+<div class="in">
+<div class="head">
+<h2>С чего всё началось: пилоты 2023–2024</h2>
+<div class="lead"><p>До стрима DX-задачи жили в общем бэклоге дизайна. Каждую вели по этапам «анализ → проработка → внедрение», а приоритет определяли по матрице «важно / сложно». Многие из этих инструментов работают до сих пор и стали основой стрима.</p></div>
+</div>
+<div class="pilots">
+<div><span class="yr">2023</span><h3>Changelog</h3><p>Компонент для фиксации изменений в макетах после передачи в разработку и публикации их в чат</p></div>
+<div><span class="yr">2023</span><h3>Дизайн-ревью</h3><p>Регламент процесса и единый шаблон отчёта о найденных багах для тестировщиков</p></div>
+<div><span class="yr">2023</span><h3>MF Design Checker</h3><p>Плагин Figma, который автоматически проверяет макеты на типичные ошибки</p></div>
+<div><span class="yr">с 09.2023</span><h3>Статистика дизайн-багов</h3><p>Разметка причин багов в Jira и помесячная динамика по типам ошибок</p></div>
+<div><span class="yr">2023–2024</span><h3>Дизайн чек-лист</h3><p>Самопроверка дизайнера перед передачей макетов: гигиена, консистентность, комплексность, UX и копирайт</p></div>
+<div><span class="yr">2024</span><h3>МегаГайд</h3><p>Гайд для погружения новых сотрудников в дизайн-процессы, ресурсы и дизайн-системы</p></div>
+<div><span class="yr">2024</span><h3>MF Organizer</h3><p>Первая версия плагина, который готовит файл к работе по единой структуре</p></div>
+<div><span class="yr">2024</span><h3>База исследований</h3><p>Все проведённые исследования собраны в одном месте и размечены тегами</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Метод: от целей бизнеса к зрелости инструментов</h2>
+<div class="lead"><p>Мы не начинали с инструментов. Сначала разобрали, что бизнесу нужно от дизайн-функции, и только потом искали, что именно в процессах мешает это дать.</p></div>
+</div>
+<ol class="steps">
+<li><span class="n">6</span><h3>Что нужно бизнесу</h3><p>Цели бизнеса от дизайн-функции, разложенные на 17 подцелей</p></li>
+<li><span class="n">32</span><h3>Как этого достичь</h3><p>Инструменты дизайн-команды, которые обеспечивают каждую подцель</p></li>
+<li><span class="n">13</span><h3>Какие инструменты помогут</h3><p>Инициативы DX-плана, привязанные к проседающим инструментам</p></li>
+<li><span class="n">0–3</span><h3>Насколько они развиты</h3><p>Оценка каждого инструмента сейчас и целевой уровень на год</p></li>
+</ol>
+<div class="src">
+<div><small>Практики рынка</small><h3>Матрица оценки процессов</h3><p>Рыночная модель зрелости дизайн-команды: у каждого инструмента три описанных уровня, по ним оценивали текущее состояние.</p></div>
+<div><small>Инсайты снизу</small><h3>Экспертный взгляд изнутри и 360°</h3><p>Идеи и боли сотрудников, опросы и аудиты процессов. Так в бэклог попадало то, что не видно из модели.</p></div>
+</div>
+<div class="pipe" aria-label="Схема работы с DX-долгом"><span class="ch">Каналы обогащения</span><i>→</i><span>Бэклог</span><i>→</i><span>Скоринг</span><i>→</i><span>Планирование</span><i>→</i><span>Мониторинг</span></div>
+</div>
+</section>
+
+<section class="band soft">
+<div class="in">
+<div class="head">
+<h2>Что бизнесу нужно от дизайна</h2>
+<div class="lead"><p>Шесть целей бизнеса. Каждая разложена на подцели, а подцели связаны с инструментами дизайн-команды, от которых зависит результат.</p></div>
+</div>
+<div class="gl"><article class="gc"><h3>Осознание ценности дизайна</h3><div class="sg"><span class="sgn">Донести основы хорошего дизайна</span><div class="chips"><span>Лидер дизайна</span><span>Кредит доверия</span><span>Навыки командной работы</span><span>Карта ЛПР</span><span>Общая дизайн-грамотность</span><span>Кодизайн</span></div></div><div class="sg"><span class="sgn">Наглядно показать проблемы</span><div class="chips"><span>Решение потребностей пользователей</span></div></div><div class="sg"><span class="sgn">Показать пользу дизайна на практике</span><div class="chips"><span>Быстрые победы</span><span>Внутренний маркетинг успехов</span><span>Метрики дизайна, влияющие на бизнес</span></div></div></article><article class="gc"><h3>Качество продукта</h3><div class="sg"><span class="sgn">Контроль качества на уровне макетов</span><div class="chips"><span>Т-образные специалисты</span><span>Сессии дизайн-критики</span><span>Общий инструментарий</span><span>Развитие дизайнеров</span><span>Типовые методы</span></div></div><div class="sg"><span class="sgn">Контроль качества на уровне реализации</span><div class="chips"><span>Дизайн-система</span><span>UX-долг</span><span>Чек-листы</span><span>Решение потребностей пользователей</span><span>Общая дизайн-грамотность</span><span>Влияние на продуктовый план</span></div></div><div class="sg"><span class="sgn">Контроль качества на уровне продукта компании</span><div class="chips"><span>Клуб дизайн-лидеров</span><span>Долгосрочное планирование</span><span>Метрики дизайна, влияющие на бизнес</span></div></div></article><article class="gc"><h3>Скорость запуска</h3><div class="sg"><span class="sgn">Уменьшить количество итераций</span><div class="chips"><span>Кредит доверия</span><span>Т-образные специалисты</span><span>Доверенные аутсорсеры</span><span>Развитие дизайнеров</span></div></div><div class="sg"><span class="sgn">Повысить предсказуемость сроков и качества</span><div class="chips"><span>Планирование задач</span><span>Общий инструментарий</span><span>Дизайн-система</span><span>Долгосрочное планирование</span></div></div></article><article class="gc"><h3>Увеличение АБПП и выручки</h3><div class="sg"><span class="sgn">Получать продуктовые инсайты от дизайнеров</span><div class="chips"><span>Типовые методы</span><span>Метрики дизайна, влияющие на бизнес</span><span>Поиск потребностей пользователей</span><span>База знаний и инсайтов</span><span>ResearchOps</span></div></div><div class="sg"><span class="sgn">Обеспечить кросс-функциональное взаимодействие</span><div class="chips"><span>UX-долг</span><span>Кодизайн</span><span>CJM</span></div></div><div class="sg"><span class="sgn">Добиться предсказуемости</span><div class="chips"><span>Долгосрочное планирование</span></div></div></article><article class="gc"><h3>Усиление бренда</h3><div class="sg"><span class="sgn">Добиться единства бренда</span><div class="chips"><span>Дизайн-система</span><span>Связь бренда с интерфейсом</span></div></div><div class="sg"><span class="sgn">Обеспечить кросс-функциональное взаимодействие</span><div class="chips"><span>Общая дизайн-грамотность</span><span>Клуб дизайн-лидеров</span></div></div><div class="sg"><span class="sgn">Повысить коммерческую эффективность</span><div class="chips"><span>Метрики дизайна, влияющие на бизнес</span></div></div></article><article class="gc"><h3>Усиление команды дизайна и процессов</h3><div class="sg"><span class="sgn">Закрыть текущие и будущие потребности компании</span><div class="chips"><span>Лидер дизайна</span><span>Найм</span><span>Развитие дизайнеров</span></div></div><div class="sg"><span class="sgn">Повысить эффективность работы дизайнеров</span><div class="chips"><span>Общий инструментарий</span><span>Организационная структура</span><span>Карта ЛПР</span><span>Навыки командной работы</span><span>Типовые методы</span><span>Клуб дизайн-лидеров</span></div></div><div class="sg"><span class="sgn">Привлечь более сильных дизайнеров</span><div class="chips"><span>HR-бренд</span></div></div></article></div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Матрица инструментов: было и цель</h2>
+<div class="lead"><p>Из 32 инструментов мы выбрали 16, которые хотим подтянуть за год. Именно на них направлены задачи DX-плана.</p></div>
+</div>
+<div class="lvls"><div class="lvlh"><small>9 инструментов</small><h3>Оперативный уровень</h3><p class="mute">Ежедневная работа команды: найм, планирование, инструменты, критика</p><p class="nums big">48,1% <em>→</em> <b>81,5%</b></p></div><div class="lvlh"><small>11 инструментов</small><h3>Тактический уровень</h3><p class="mute">Как устроены процессы и стандарты внутри и вокруг дизайна</p><p class="nums big">63,6% <em>→</em> <b>78,8%</b></p></div><div class="lvlh"><small>12 инструментов</small><h3>Стратегический уровень</h3><p class="mute">Влияние дизайна на продукт, бизнес и бренд</p><p class="nums big">27,8% <em>→</em> <b>47,2%</b></p></div></div>
+</div>
+</section>
+
+<section class="band soft">
+<div class="in">
+<div class="head">
+<h2>Инициативы DX-плана 2025</h2>
+<div class="lead"><p>Каждая инициатива развивает конкретный инструмент из матрицы. Список собран и из практик рынка, и из идей самих дизайнеров.</p></div>
+</div>
+<table class="stack it"><thead><tr><th>Инициатива</th><th>Что делаем</th></tr></thead><tbody><tr><td>Убираем барьеры доступа к данным</td><td>Доступы и обучение сервису аналитики, доработка дашбордов, рассылка о состоянии продукта</td></tr><tr><td>Фреймворки CJM, Job Stories, Desired Outcomes</td><td>Шаблоны, обучение дизайнеров, отдельный этап в продуктовом флоу</td></tr><tr><td>Новый флоу DUX-задачи в Jira</td><td>Все этапы работы дизайнера видны в Jira</td></tr><tr><td>Новая форма постановки задачи</td><td>Бизнес-цель, ценность для пользователя и метрики успеха в каждой задаче</td></tr><tr><td>Систематизация знаний и паттерны</td><td>Паттерны и шаблоны в ДС, единое место для документации</td></tr><tr><td>Документация и база знаний</td><td>Вместо разрозненных Confluence, Figma и ui.megafon.ru</td></tr><tr><td>Коммуникация внутри дизайн-команды</td><td>Сессии дизайн-критики и ежемесячные дайджесты дизайн-кейсов</td></tr><tr><td>Скоринг UX-долга и продуктовых задач</td><td>Прозрачная и единая система скоринга по RICE</td></tr><tr><td>Материалы для собеседований</td><td>Шпаргалка-сценарий, презентация команды, система оценки кандидатов</td></tr><tr><td>ИИ-ассистент для протоколов встреч</td><td>Меньше рутины на саммари и меньше потерянных деталей</td></tr><tr><td>Автоматизация ресайзов макетов</td><td>По опросу дизайнер тратит на ресайзы в среднем 8 ч в месяц</td></tr><tr><td>Бренд МегаФона в проф. сообществе</td><td>Блоги, собственные каналы, митапы, конференции и воркшопы</td></tr><tr><td>Генерация трендов</td><td>Анализ конкурентов, трендвотчинг, дизайн-спринты, ротация ролей, креативные методологии</td></tr></tbody></table>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Что сделали и что это дало</h2>
+<div class="lead"><p>Итоги второй половины 2025 года: что внедрили и какой профит увидели команды.</p></div>
+</div>
+<table class="stack pr"><thead><tr><th>Направление</th><th>Что сделали</th><th>Профит</th></tr></thead><tbody><tr><td><b>Флоу и форма DUX-задачи в Jira</b></td><td>Новый флоу с этапами Discovery, Проектирование, Макеты и Дизайн-ревью. В форме появились поля «Бизнес-цель», «Ценность для пользователя» и «Метрики успеха».</td><td><ul><li>Выстраиваем правильный продуктовый подход к решению задач</li><li>Повышаем качество решений</li><li>Видим, сколько времени уходит на каждый этап задачи</li></ul></td></tr><tr><td><b>Материалы для найма</b></td><td>Шпаргалка вопросов для собеседования, чек-лист кандидата для HR, оценка кандидата, презентация о команде и процессах.</td><td><ul><li>Меньше нерелевантных кандидатов доходит до дизайн-лида</li><li>Собеседования идут по единой системе</li><li>Кандидаты положительно реагируют на презентацию о нас, это повышает их лояльность</li></ul></td></tr><tr><td><b>Дизайн-ревью</b></td><td>Этап «На дизайн-ревью» во флоу DUX-задачи, понятный лейбл для багов, схема доступа к тестовым веткам в МегаГайде.</td><td><ul><li>Дизайнерам проще попасть на тестовые ветки</li><li>Команды прозрачно видят этап и понимают его важность</li></ul></td></tr><tr><td><b>МегаГайд</b></td><td>Новая структура в формате wiki, как ui.megafon.ru. Брендбуки перенесены в Figma, устаревшие ссылки убраны.</td><td><ul><li>Инструмент стал удобнее, изменения сделаны по результатам опроса дизайнеров</li></ul></td></tr><tr><td><b>Документация компонентов ДС</b></td><td>Шаблон документации в Markdown и процесс передачи в разработку для публикации на ui.megafon.ru.</td><td><ul><li>В 2026 году можно начать наполнять ui.megafon.ru правилами использования компонентов и паттернами</li></ul></td></tr><tr><td><b>Плагин MF Resizer</b></td><td>Ресайзит несколько экранов сразу под 320, 360, 768, 1024, 1280 и 1600 px, собирает секции и находит компоненты, которые нужно заменить.</td><td><ul><li>Экономит дизайнеру до 8 часов на каждой задаче</li><li>По опросу на ресайзы уходит от 3–4 часов на небольшую задачу до 2 рабочих дней на крупный проект, плагин снимает эту рутину</li></ul></td></tr><tr><td><b>Плагин MF Organizer</b></td><td>Обновлённая структура страниц и обложки, интерфейс для настройки структуры под задачу.</td><td><ul><li>Меньше времени на организацию рабочего пространства</li><li>Единая структура файлов упрощает синхронизацию между командами и поиск</li><li>Вместе с MF Design Checker делает начало и конец работы над макетом гладкими и автоматическими</li></ul></td></tr><tr><td><b>Дизайн-дайджест</b></td><td>Телеграм-бот в общем чате дизайнеров: каждый день собирает статьи и новости из мира IT, дизайна и креатива.</td><td><ul><li>Работает как инструмент трендвотчинга: 64 дайджеста и 640 материалов с момента запуска</li></ul></td></tr></tbody></table>
+</div>
+</section>
+
+<section class="band soft">
+<div class="in">
+<div class="blk">
+<div class="txt"><h2>Дизайн раньше включается в решение</h2>
+<p>Новый флоу DUX-задачи в Jira с обязательными этапами Discovery, Проектирование, Макеты и Дизайн-ревью. Пропуск этапов допустим только в крайних случаях, например при отрисовке иконок.</p>
+</div>
+<figure><div class="shot"><img src="img/jira_flow.webp" width="1400" height="788" alt="Схема статусов DUX-задачи в Jira" loading="lazy"></div><figcaption>Флоу DUX-задачи: от бэклога через Discovery, проектирование и макеты к дизайн-ревью</figcaption></figure>
+</div>
+<div class="blk">
+<div class="txt"><h3>Новая форма задачи</h3><p>Главное изменение: в форме появились три обязательных поля.</p>
+<div class="fields"><span>Бизнес-цель</span><span>Ценность для пользователя</span><span>Метрики успеха</span></div>
+<p>Дизайнер сразу понимает, зачем нужна фича или продукт, как измерять её успех и на что опираться, когда принимает решения. Это общий язык для дизайна, продукта, аналитики и разработки.</p></div>
+<figure><div class="shot"><img src="img/jira_form.webp" width="1059" height="777" alt="Форма создания DUX-задачи с полями бизнес-цели, ценности и метрик" loading="lazy"></div></figure>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Качество стало частью поставки, а не финальной проверкой</h2>
+<div class="lead"><p>После аудита дизайн-ревью стало отдельным этапом флоу. Связка инструментов адресно закрывает типовые причины дизайн-ошибок.</p></div>
+</div>
+<div class="blk">
+<div class="txt">
+<h3>Что изменили в дизайн-ревью</h3>
+<ul class="chg">
+<li>Лейбл бага «На дизайн-ревью» переименовали в «Найдено дизайнером на дизайн-ревью»<small>Тестировщикам понятнее параметр «Где найден баг», статистика объективнее</small></li>
+<li>Тестировщики сделали схему настройки окружения, она лежит в МегаГайде<small>Дизайнерам проще попасть на тестовые ветки</small></li>
+<li>Этап «На дизайн-ревью» добавлен во флоу DUX-задачи<small>Процесс прозрачен, команды понимают его важность</small></li>
+<li>Из процесса убрали отдельную DUX-задачу на проведение ревью<small>Меньше лишних шагов после внедрения нового этапа</small></li>
+</ul>
+</div>
+<figure><div class="shot"><img src="img/dr_access.webp" width="921" height="559" alt="Схема выбора способа доступа к тестовым веткам для дизайн-ревью" loading="lazy"></div><figcaption>Хелпер в МегаГайде: какой доступ к тестовой ветке нужен для ревью</figcaption></figure>
+</div>
+<div class="blk">
+<div class="txt"><h3>Шаблон отчёта дизайн-ревью</h3><p>Дизайнер фиксирует платформу, устройство, версию сборки и каждый баг со статусом To fix, Fixed или Canceled, отмечает критичные и новые баги и необходимость повторного ревью. Ссылку на отчёт прикладывает к DUX-задаче, тестировщики заводят задачи на исправление.</p><p class="pull">Меньше дискоммуникации: проблемы проще передать разработке, а всё хранится в одном месте и в едином формате. Со стороны кажется сложным, на деле хаоса и путаницы становится намного меньше.</p></div>
+<figure><div class="shot dk"><img src="img/dr_template.webp" width="1200" height="746" alt="Шаблон отчёта дизайн-ревью" loading="lazy"></div></figure>
+</div>
+<div class="blk">
+<div class="txt"><h3>Инструмент на каждый тип ошибки</h3><p>Баги с причиной «Дизайн» размечены по типам в Jira, их динамику мы отслеживаем помесячно с сентября 2023 года.</p></div>
+<table class="stack map"><thead><tr><th>Тип дизайн-ошибки</th><th>Инструмент</th></tr></thead><tbody>
+<tr><td>Непроработанный макет</td><td>Checklist</td></tr>
+<tr><td>Изменения макетов после передачи</td><td>Changelog</td></tr>
+<tr><td>Несоответствие дизайн-системе</td><td>Plugin MF Design Checker</td></tr>
+<tr><td>Ошибки в реализации</td><td>Дизайн-ревью</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Плагины и шаблоны, которые возвращают время</h2>
+<div class="lead"><p>Весь инструментарий собран в одном файле Figma, Design Equipment: процессы, шаблоны и плагины с инструкциями. Рутина уходит в плагины, проверки — в шаблоны, знания собираются в одном месте.</p></div>
+</div>
+<div class="blk">
+<div class="txt"><h3>MF Resizer</h3><p>Делает ресайзы сразу нескольких экранов под 320, 360, 768, 1024, 1280 и 1600 px, правильно называет фреймы, собирает их в секции и выдаёт список компонентов, которые нужно заменить на ресайзах.</p><p>По опросу на ресайзы уходит от 3–4 часов на небольшую задачу до 2 рабочих дней на крупный проект. Плагин забирает эту механическую работу и помогает сразу заменить состояния компонентов на корректные для 768+.</p><div class="stat"><b>до 8 ч</b><span>экономит дизайнеру MF Resizer на каждой задаче</span></div></div>
+<div class="shots2"><figure class="shot dk"><img src="img/resizer_a.webp" width="589" height="653" alt="MF Resizer: выбор разрешений" loading="lazy"></figure><figure class="shot dk"><img src="img/resizer_b.webp" width="592" height="758" alt="MF Resizer: найденные компоненты для замены" loading="lazy"></figure></div>
+</div>
+<div class="blk">
+<div class="txt"><h3>MF Organizer и MF Design Checker</h3><p>Organizer готовит файл к работе: создаёт структуру страниц, генерирует и назначает обложку и импортирует фреймы для дизайн-ревью, чейнджлога и чек-листа. В 2025 году у него появился интерфейс для настройки структуры под задачу.</p><p>Design Checker проверяет макеты по библиотекам MF DS Web, WebLK и MLK: раздетаченные и запрещённые компоненты, цвета, текстовые стили и тени без связи с библиотекой.</p><p class="pull">Organizer открывает работу над макетом, Design Checker её закрывает. Начало и конец задачи проходят гладко и автоматически, а проект получается качественнее.</p></div>
+<div class="shots2"><figure class="shot dk"><img src="img/organizer_card.webp" width="400" height="562" alt="Карточка плагина MF Organizer" loading="lazy"></figure><figure class="shot dk"><img src="img/checker_card.webp" width="400" height="476" alt="Карточка плагина MF Design Checker" loading="lazy"></figure></div>
+</div>
+<div class="blk">
+<div class="txt"><h3>Changelog и чек-лист</h3><p>Если макеты лежат на странице In Dev, они уже отданы в аналитику, и каждое изменение фиксируется в Changelog с версией, датой и ссылкой на фрейм.</p><p>Чек-лист проводит дизайнера через четыре шага самопроверки:</p>
+<div class="cl"><div><b>Гигиена</b><span>Лишнее убрано, слои названы, логика переходов понятна, макеты проверены плагином</span></div><div><b>Консистентность</b><span>Всё по дизайн-системе, цвета и стили привязаны к библиотеке, смежные команды изучены</span></div><div><b>Комплексность</b><span>Состояния, крайние случаи, пустые экраны, ошибки, загрузка, тёмная тема и маленькие смартфоны</span></div><div><b>UX и копирайт</b><span>Tone of voice, согласованный текст, решает ли дизайн задачу, есть ли «вишенка на торте»</span></div></div></div>
+<figure style="max-width:369px"><div class="shot dk"><img src="img/changelog.webp" width="369" height="810" alt="Шаблон Changelog" loading="lazy"></div></figure>
+</div>
+<div class="blk">
+<div class="txt"><h3>МегаГайд</h3><p>По итогам опроса гайд переделали в привычный формат wiki, как ui.megafon.ru: понятная навигация, актуальные разделы, брендбуки перенесены в Figma, чтобы ссылки не пропадали.</p></div>
+<figure><div class="shot"><img src="img/megaguide.webp" width="1292" height="673" alt="Главная страница МегаГайда" loading="lazy"></div></figure>
+</div>
+<div class="blk">
+<div class="txt"><h3>Документация дизайн-системы</h3><p>Шаблон документации компонентов в Markdown и процесс передачи в разработку: документ экспортируется, разработчик публикует его на ui.megafon.ru. Это задел для правил использования компонентов и паттернов.</p></div>
+<figure><div class="shot"><img src="img/ds_docs.webp" width="770" height="745" alt="Шаблон документации компонентов" loading="lazy"></div></figure>
+</div>
+<div class="blk">
+<div class="txt"><h3>Дизайн-дайджест</h3><p>Телеграм-бот каждый день парсит список ресурсов и присылает в чат дизайн-команды подборку статей и новостей из IT, дизайна и креатива. Это наш инструмент трендвотчинга.</p><div class="stat"><b>64</b><span>дайджеста и 640 материалов с момента запуска</span></div></div>
+<figure style="max-width:330px"><div class="shot"><img src="img/digest.webp" width="330" height="621" alt="Пример выпуска дайджеста" loading="lazy"></div></figure>
+</div>
+<div class="next two">
+<div><b>Создание и доработка компонентов ДС</b><p>Когда делать компонент Core, продуктовый или кастом, как оформить его в Figma и провести через задачи.</p></div>
+<div><b>Заказ и заливка иконок</b><p>Единый путь иконки от заказа у подрядчика до библиотеки Figma и React-библиотеки на ui.megafon.ru.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="in">
+<div class="head">
+<h2>Стратегия качества макетов: путь к осознанности</h2>
+<div class="lead"><p>Часть стрима, которая работает и на UX-долг. Цель — продуктовый подход: дизайнер решает проблему пользователя и приносит бизнесу измеримую ценность, а не просто рисует экраны по ТЗ.</p></div>
+</div>
+<div class="blk" style="border:0;padding-top:0">
+<figure><div class="shot"><img src="img/pains.webp" width="1200" height="675" alt="Боли текущего процесса: миллион согласований, низкий уровень доверия, нет связки бизнес-дизайнер" loading="lazy"></div><figcaption class="mute">С чего начали: боли команды</figcaption></figure>
+<div>
+<div class="vs"><div class="h">Проектный подход</div><div class="h g">Продуктовый подход</div>
+<div>Выполнить по ТЗ и сдать результат</div><div>Решить проблему пользователя, опираясь на метрики</div>
+<div>В большей степени «руки»</div><div>Соавтор продукта</div>
+<div>Сделали, сдали, следующий проект</div><div>Сделали, измерили, улучшили</div>
+<div>Результат может не сработать, узнаем поздно</div><div>Проверка гипотез</div>
+<div>Передача задач между ролями</div><div>Кросс-функциональная команда</div></div>
+</div>
+</div>
+<div class="blk">
+<div class="txt"><h3>Куда идём</h3>
+<div class="shift"><div><span>От оформления</span><i>→</i><b>к соавторству</b></div><div><span>От задач</span><i>→</i><b>к созданию ценности</b></div><div><span>От экранов</span><i>→</i><b>к целям продукта</b></div><div><span>От угадывания</span><i>→</i><b>к проверке гипотез</b></div></div></div>
+<figure><div class="shot"><img src="img/workflow.webp" width="1400" height="788" alt="Целевой workflow: анализ задачи, изучение данных, генерация гипотез, финальный дизайн, тестирование, разработка, постанализ" loading="lazy"></div><figcaption class="mute">Целевой workflow: дизайнер участвует с анализа задачи до постанализа</figcaption></figure>
+</div>
+<div class="road">
+<div><span class="q">As is</span><div class="card as">Задачи выполняются в срок</div><ul><li>Не всегда есть оценка на каждый этап</li><li>Неактуальные статусы в Jira</li><li>Не проводится декомпозиция</li><li>Много итераций</li><li>Дизайнер — исполнитель</li></ul></div>
+<div><span class="q done">Шаг 1 · Q3 ✓</span><div class="card">Снижение хаоса</div><ul><li>Шаблонные названия страниц в Figma</li><li>Статусы задач в Jira</li><li>Сроки исполнения</li></ul></div>
+<div><span class="q done">Шаг 2 · Q1 ✓</span><div class="card">Анализ задачи</div><ul><li>Канвас анализа задачи</li><li>Декомпозиция и оценка</li></ul></div>
+<div><span class="q done">Шаг 3 · Q1 ✓</span><div class="card">Изучение данных, конкурентов и потребностей</div><ul><li>Исследования и веб-аналитика</li><li>Анализ конкурентов</li><li>JTBD и Job Stories</li></ul></div>
+<div><span class="q done">Шаг 4 · Q2 ✓</span><div class="card">Гипотезы, проектирование и быстрая проверка</div><ul><li>Формирование гипотез</li><li>Быстрые инструменты исследований</li><li>Юзабилити и глубинки</li></ul></div>
+<div><span class="q wip">Шаг 5 · следующий</span><div class="card">Постанализ</div><ul><li>Достигли ли целей?</li><li>Что сработало, а что нет?</li><li>Что можно улучшить?</li></ul></div>
+<div><span class="q">To be</span><div class="card tb">Полноценная работа над продуктом ради качества</div><ul><li>Продуктовый подход на каждом этапе</li></ul></div>
+</div>
+<div class="blk" style="margin-top:clamp(24px,3vw,40px)">
+<div class="txt"><h3>Канвас анализа задачи</h3><p class="mute">Первый артефакт Discovery. Дизайнер собирает боль пользователя, текущее и предлагаемое решение, цель бизнеса в продуктовой метрике и способ проверки. Если данных от бизнеса нет, блок помечается красным, и работа не начинается, пока их не соберут.</p>
+<div class="formula"><u>Если</u> решение, <u>то это даст</u> целевой результат, <u>потому что</u> боль или потребность. <u>Мы сможем проверить через</u> A/B или последовательный тест.</div></div>
+<figure><div class="shot"><img src="img/task_canvas.webp" width="1400" height="1049" alt="Канвас анализа задачи и ключевая гипотеза" loading="lazy"></div></figure>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<div class="head">
+<h2>Правила, которые закрепили в процессах</h2>
+<div class="lead"><p>Типовые проблемы, которые всплыли в аудитах, и договорённости, которые мы транслируем всем командам.</p></div>
+</div>
+<table class="stack pc"><thead><tr><th>Проблема</th><th>Что делаем</th></tr></thead><tbody><tr><td>Непроработанные корнер-кейсы при передаче макетов в аналитику</td><td><ul><li>Сверяемся с чек-листом перед передачей макетов в аналитику</li></ul></td></tr><tr><td>Изменение макетов после передачи в аналитику</td><td><ul><li>Передаём макеты в аналитику только со страниц In Dev</li><li>Фиксируем изменения в Changelog и сообщаем команде</li></ul></td></tr><tr><td>Пропуск этапов Discovery и Проектирования</td><td><ul><li>Следуем стандартному флоу продуктовой задачи</li></ul></td></tr><tr><td>Неактуальные статусы задач в Jira</td><td><ul><li>Следим за актуальностью статусов</li></ul></td></tr><tr><td>Разные структуры страниц в Figma</td><td><ul><li>Используем плагин MF Organizer</li></ul></td></tr><tr><td>Нет дизайн-ревью или оно проведено поверхностно</td><td><ul><li>Напоминаем команде о дизайн-ревью</li><li>Обязательно смотрим тестовую ветку на мобильном устройстве</li><li>Используем шаблоны для дизайн-ревью</li></ul></td></tr><tr><td>Несоответствие новой дизайн-системе</td><td><ul><li>Максимально используем компоненты ДС, минимум кастома</li><li>Опираемся на гайд по редизайну и документацию компонентов</li><li>Вопросы по ДС решаем с лидом стрима и командой дизайн-системы</li></ul></td></tr></tbody></table>
+<div class="next">
+<div><b>Паттерны дизайн-системы</b><p>Переход от атомов и молекул к переиспользуемым продуктовым паттернам с документацией.</p></div>
+<div><b>База знаний</b><p>Развитие единой базы знаний о дизайн-системе и процессах на ui.megafon.ru.</p></div>
+<div><b>Масштабирование</b><p>Тиражирование инструментов и практик, проверенных в 2025 году, на все команды.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band dark final">
+<div class="in">
+<div class="head">
+<h2>Ещё раз о главном</h2>
+<div class="lead"><p>За каждым плагином, шаблоном и новым правилом стоит измеримый результат. Вот что стрим DX дал за 2025 год.</p></div>
+</div>
+<div class="kpi"><div><b>↓75%</b><strong>Design bug rate</strong><span>январь 2025 → январь 2026</span></div><div><b>↓27%</b><strong>Cycle Time</strong><span>выше скорость согласований и решений</span></div><div><b>4×</b><strong>Быстрее онбординг</strong><span>в среднем 4 недели → 1 неделя</span></div><div><b>↑84%</b><strong>Удовлетворённость дизайн-ревью</strong><span>+36 п.п. к началу года</span></div><div><b>↑92,9%</b><strong>Happy Index</strong><span>вовлечённость команды выросла</span></div><div><b>120+</b><strong>Статей в базе знаний</strong><span>с нуля за 2025 год</span></div></div>
+</div>
+</section>
+
+</body>
+</html>

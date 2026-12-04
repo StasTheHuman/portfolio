@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Петров Станислав — Избранные проекты</title>
+<meta name="description" content="Портфолио Head of UX/UI: цифровые продукты и дизайн-процессы для МегаФона и Yota">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+* { margin:0; padding:0; box-sizing:content-box; }
+html, body { background:#E6E5E0; }
+body { font-family:'Golos Text', Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+main { display:flex; flex-direction:column; gap:10px; max-width:1920px; margin:0 auto; }
+.stage { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; }
+.stage > section { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; transform:scale(var(--kx,0.5),var(--ky,0.5)); overflow:hidden; }
+.stage aside { display:none; }
+ul { list-style:disc; }
+/* deck styles */
+section { background:#F3F2EE; color:#17181C; font-family:'Golos Text', Arial, sans-serif; padding:0; counter-increment:page; }
+.spacer { flex:1; }
+.brand { font-size:28px; font-weight:700; line-height:1.2; }
+.eyebrow { font-size:24px; line-height:1.3; color:#62636B; margin-top:4px; }
+
+.case { display:flex; flex-direction:row; }
+.info { width:760px; height:1080px; box-sizing:border-box; padding:96px 56px 88px 128px; display:flex; flex-direction:column; }
+.title { font-size:56px; font-weight:600; line-height:1.08; margin-top:40px; }
+.lead { font-size:28px; line-height:1.3; color:#3C3D44; margin-top:20px; }
+.did { font-size:24px; line-height:1.35; color:#3C3D44; margin-top:28px; padding-left:28px; }
+.did li { margin-bottom:10px; }
+.stats { display:flex; flex-direction:row; gap:32px; margin-top:24px; }
+.stat { flex:1; display:flex; flex-direction:column; }
+.stat .num { font-size:40px; font-weight:700; line-height:1.1; color:#17181C; }
+.stat .cap { font-size:24px; line-height:1.25; color:#62636B; margin-top:6px; }
+.tags { display:flex; flex-direction:row; gap:12px; }
+.tag { font-size:24px; line-height:1.2; background:#17181C; color:#F3F2EE; padding:8px 18px; border-radius:8px; }
+.view { position:absolute; top:48px; right:48px; white-space:nowrap; font-size:24px; font-weight:600; line-height:1.2; background:#FBFBF8; color:#FBFBF8; padding:14px 32px; border-radius:999px; box-shadow:0 8px 24px rgba(23,24,28,0.16); }
+.view a { color:#17181C; text-decoration:none; }
+
+.panel { position:relative; flex:1; height:1080px; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:28px; overflow:hidden; }
+.p-mf { background:#DDE9E1; }
+.p-yc { background:#D7E8F5; }
+.p-yl { background:#0F1424; }
+.p-dx { background:#202127; }
+.p-ux { background:#E4E6EA; }
+.shot { object-fit:contain; border-radius:28px; box-shadow:0 24px 56px rgba(23,24,28,0.18); }
+.flat { object-fit:contain; border-radius:16px; }
+
+.ylcol { display:flex; flex-direction:column; gap:24px; }
+.dxcol { display:flex; flex-direction:column; align-items:center; gap:28px; }
+.dxrow { display:flex; flex-direction:row; gap:24px; }
+.uxcol { display:flex; flex-direction:column; align-items:center; gap:40px; }
+.flow { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; width:1000px; }
+.fstep { font-size:24px; line-height:1.2; background:#F3F2EE; color:#17181C; padding:12px 20px; border-radius:999px; }
+.farrow { font-size:24px; color:#62636B; }
+
+.gallery { display:flex; flex-direction:column; padding:96px 128px 88px; }
+.gallery.p-mf { background:#DDE9E1; }
+.gallery.p-yc { background:#D7E8F5; }
+.ghead { display:flex; flex-direction:column; }
+.grow { flex:1; display:flex; flex-direction:row; justify-content:center; align-items:flex-end; }
+.gcell { display:flex; flex-direction:column; align-items:center; gap:20px; }
+.gcap { font-size:24px; line-height:1.2; color:#3C3D44; }
+
+.cover { background:#17181C; color:#F3F2EE; display:flex; flex-direction:row; }
+.cinfo { width:880px; height:1080px; box-sizing:border-box; padding:112px 40px 104px 128px; display:flex; flex-direction:column; }
+.ceyebrow { font-size:24px; line-height:1.3; color:#A9AAB2; }
+.ctitle { font-size:120px; font-weight:600; line-height:1.0; margin-top:40px; color:#F3F2EE; }
+.clead { font-size:28px; line-height:1.35; color:#C9CAD1; margin-top:40px; width:640px; }
+.cname { font-size:40px; font-weight:600; line-height:1.2; color:#F3F2EE; }
+.crole { font-size:24px; line-height:1.3; color:#A9AAB2; margin-top:8px; }
+.cshots { flex:1; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:28px; }
+.cs1 { margin-top:120px; }
+.cs3 { margin-top:-120px; }
+
+.overview { padding:96px 128px 88px; display:flex; flex-direction:column; }
+.otitle { font-size:56px; font-weight:600; line-height:1.08; }
+.olist { display:flex; flex-direction:column; margin-top:48px; }
+.orow { display:grid; grid-template-columns:96px 220px 640px 1fr; align-items:baseline; padding:26px 0; border-top:2px solid #D3D2CC; }
+.onum { font-size:24px; color:#62636B; }
+.obrand { font-size:28px; font-weight:700; }
+.oname { font-size:40px; font-weight:600; line-height:1.15; }
+.otype { font-size:24px; color:#62636B; }
+
+.final { background:#17181C; color:#F3F2EE; padding:128px; display:flex; flex-direction:column; justify-content:center; }
+.ftitle { font-size:80px; font-weight:600; line-height:1.08; margin-top:32px; width:1300px; color:#F3F2EE; }
+
+@keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.panel .shot, .panel .flat, .panel .ylcol, .panel .dxcol, .panel .uxcol { animation:rise 600ms ease-out both; }
+
+.info, .cinfo { box-sizing:border-box; }
+.title, .ctitle, .ftitle { font-weight:600; }
+.info { padding-bottom:68px; }
+#dx .did li { margin-bottom:6px; }
+.view { top:auto; bottom:62px; color:#17181C; transition:transform 150ms ease, box-shadow 150ms ease; }
+.view a { color:#17181C; text-decoration:none; }
+.view a::after { content:""; position:absolute; inset:0; border-radius:999px; }
+.view:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(23,24,28,0.22); }
+</style>
+</head>
+<body>
+<main>
+<div class="stage"><section id="cover" class="cover" data-transition="fade">
+<div class="cinfo">
+<p class="ceyebrow">Портфолио · 2022–2026</p>
+<h1 class="ctitle">Избранные<br>проекты</h1>
+<p class="clead">Цифровые продукты и дизайн-процессы для МегаФона и Yota: от концепций приложений до развития дизайн-команды</p>
+<div class="spacer"></div>
+<p class="cname">Петров Станислав</p>
+<p class="crole">Head of UX/UI</p>
+</div>
+<div class="cshots">
+<div class="cs1"><img class="shot" src="img/mf26_good@2x.webp" alt="Концепция нового приложения МегаФон" style="width:315px;height:700px"></div>
+<div class="cs2"><img class="shot" src="img/yc_green2.webp" alt="Концепция приложения Yota" style="width:323px;height:700px"></div>
+<div class="cs3"><img class="shot" src="img/yl_blink_a.webp" alt="Лендинг Yota × Blink" style="width:350px;height:700px"></div>
+</div>
+</section></div>
+<div class="stage"><section id="mf26" class="case" data-transition="fade">
+<div class="info">
+<p class="brand">МегаФон</p>
+<p class="eyebrow">Концепция нового приложения · 2026</p>
+<h2 class="title">Главная со статусом</h2>
+<p class="lead">Главный экран отвечает на вопрос «всё ли у меня хорошо?». Это больше не витрина компании, а картина того, что важно абоненту.</p>
+<ul class="did"><li>Цвет шапки показывает статус номера: всё хорошо, нужно внимание или критично</li><li>Алерты собрали в стопку карточек: у каждой проблемы есть кнопка, которая её решает</li><li>Добавили будущие списания и прогноз остатков по тарифу</li><li>Пошли путём эволюции: привычное осталось на своих местах</li></ul>
+<div class="stats"><div class="stat"><p class="num">8 из 10</p><p class="cap">популярных алертов в текущем приложении ведут к пополнению счёта</p></div></div>
+<div class="spacer"></div>
+<div class="tags"><p class="tag">Мобильное приложение</p><p class="tag">Концепция</p></div>
+</div>
+<div class="panel p-mf">
+<p class="view"><a href="megafon-app-2026/" target="_blank" rel="noopener">Смотреть</a></p>
+<img loading="lazy" class="shot" src="img/mf26_good@2x.webp" alt="Главная: всё хорошо" style="width:333px;height:740px"><img loading="lazy" class="shot" src="img/mf26_rec@2x.webp" alt="Главная: есть рекомендации" style="width:333px;height:740px"><img loading="lazy" class="shot" src="img/mf26_bad_open.webp" alt="Главная: есть проблемы" style="width:333px;height:740px">
+</div>
+</section></div>
+<div class="stage"><section id="yc" class="case" data-transition="fade">
+<div class="info">
+<p class="brand">Yota</p>
+<p class="eyebrow">Концепция мобильного приложения · 2026</p>
+<h2 class="title">Приложение для поколения Z</h2>
+<p class="lead">Новый концепт приложения Yota для аудитории 14–20 лет: живое и дружелюбное, но минималистичное.</p>
+<ul class="did"><li>Провели аудит приложения, изучили исследование аудитории и решения рынка</li><li>Сформулировали шесть принципов, по которым собрано приложение</li><li>Главная в два этажа: сверху дашборд, снизу живой диалог с ассистентом</li><li>Ассистент вместо меню и справочника: достаточно написать, что нужно</li><li>Три уровня важности сообщений и Пульс Йоты вместо рекламных баннеров</li></ul>
+
+<div class="spacer"></div>
+<div class="tags"><p class="tag">Мобильное приложение</p><p class="tag">Концепция</p></div>
+</div>
+<div class="panel p-yc">
+<p class="view"><a href="yota-concept/" target="_blank" rel="noopener">Смотреть</a></p>
+<img loading="lazy" class="shot" src="img/yc_green2.webp" alt="Главная: всё хорошо" style="width:341px;height:740px"><img loading="lazy" class="shot" src="img/yc_red.webp" alt="Главная: критично" style="width:341px;height:740px"><img loading="lazy" class="shot" src="img/yc_tariff_stats.webp" alt="Статистика" style="width:341px;height:740px">
+</div>
+</section></div>
+<div class="stage"><section id="mf3" class="case" data-transition="fade">
+<div class="info">
+<p class="brand">МегаФон</p>
+<p class="eyebrow">Мобильное приложение · запуск 2022</p>
+<h2 class="title">МегаФон 3.0</h2>
+<p class="lead">Новая дизайн-система, пересобранный главный экран и сервисы экосистемы в одном приложении. Им пользуются 8 из 10 абонентов.</p>
+<ul class="did"><li>Построили дизайн-систему с нуля и внедрили её в макеты и разработку</li><li>Пересобрали главный экран вокруг потребностей пользователей</li><li>Запустили персональную ленту «Для меня» и игровой центр</li><li>Встроили сервисы экосистемы: Агент Ева, Истории, START, магазин</li></ul>
+<div class="stats"><div class="stat"><p class="num">№1 по CSI</p><p class="cap">среди приложений операторов в 2022 году</p></div><div class="stat"><p class="num">10 наград</p><p class="cap">Tagline и Workspace Digital Awards</p></div></div>
+<div class="spacer"></div>
+<div class="tags"><p class="tag">iOS / Android</p></div>
+</div>
+<div class="panel p-mf">
+<p class="view"><a href="megafon-case/" target="_blank" rel="noopener">Смотреть</a></p>
+<img loading="lazy" class="shot" src="img/mf3_main@2x.webp" alt="Главный экран" style="width:328px;height:720px"><img loading="lazy" class="shot" src="img/mf3_tariff.webp" alt="Страница тарифа" style="width:329px;height:720px"><img loading="lazy" class="shot" src="img/mf3_f.webp" alt="Игра «Панельки нашего двора»" style="width:330px;height:720px">
+</div>
+</section></div>
+<div class="stage"><section id="yl" class="case" data-transition="fade">
+<div class="info">
+<p class="brand">Yota</p>
+<p class="eyebrow">Промо-лендинги · команда быстрых гипотез</p>
+<h2 class="title">Лендинги быстрых гипотез</h2>
+<p class="lead">Ловили повод в медиаповестке и быстро, недорого и смело запускали механику для поколения Z.</p>
+<ul class="did"><li>Геймеры: лендинг со стримерами Twitch, пасхалками и калькулятором тарифа</li><li>Тариф с игровой валютой для PUBG Mobile, Standoff 2 и других игр</li><li>Аниме: тариф Максимум на языке тайтлов, герои-коты и квиз</li><li>Коллаборация Yota × Blink: спецтариф и хвост в подарок</li></ul>
+<div class="stats"><div class="stat"><p class="num">+37%</p><p class="cap">конверсия выше других PR-кампаний</p></div><div class="stat"><p class="num">2 награды</p><p class="cap">Tagline Awards 2023</p></div></div>
+<div class="spacer"></div>
+<div class="tags"><p class="tag">Веб / Мобайл веб</p></div>
+</div>
+<div class="panel p-yl">
+<p class="view"><a href="yota-experiments/" target="_blank" rel="noopener">Смотреть</a></p>
+<div class="ylcol"><img loading="lazy" class="flat" src="img/yl_tl_buster.webp" alt="Лендинг для геймеров со стримером" style="width:480px;height:335px"><img loading="lazy" class="flat" src="img/yl_gamer_hero.webp" alt="Лендинг тарифа с игровой валютой" style="width:480px;height:264px"></div>
+<img loading="lazy" class="flat" src="img/yl_anime_m.webp" alt="Аниме-лендинг тарифа Максимум" style="width:208px;height:624px"><img loading="lazy" class="flat" src="img/yl_blink_a.webp" alt="Лендинг коллаборации Yota × Blink" style="width:312px;height:624px">
+</div>
+</section></div>
+<div class="stage"><section id="dx" class="case" data-transition="fade">
+<div class="info">
+<p class="brand">МегаФон</p>
+<p class="eyebrow">Стрим Design Experience · 2025</p>
+<h2 class="title">Стрим Design Experience</h2>
+<p class="lead">Отдельный стрим для организационного долга дизайн-команды: процессы, кросс-функциональная работа и опыт сотрудников.</p>
+<ul class="did"><li>Оценили зрелость команды по матрице из 32 инструментов</li><li>Сделали дизайн-ревью этапом флоу задачи</li><li>Выпустили плагины Figma: Resizer, Organizer и Design Checker</li><li>Обновили МегаГайд, базу знаний и канвас анализа задачи</li></ul>
+<div class="stats"><div class="stat"><p class="num">↓75%</p><p class="cap">Design bug rate за 2025 год</p></div><div class="stat"><p class="num">↓27%</p><p class="cap">Cycle Time: быстрее согласования и решения</p></div></div>
+<div class="spacer"></div>
+<div class="tags"><p class="tag">Дизайн-процессы</p></div>
+</div>
+<div class="panel p-dx">
+<p class="view"><a href="dx-stream/" target="_blank" rel="noopener">Смотреть</a></p>
+<div class="dxcol"><div class="dxrow"><img loading="lazy" class="flat" src="img/dx_organizer_card.webp" alt="Плагин MF Organizer" style="width:248px;height:348px"><img loading="lazy" class="flat" src="img/dx_checker_card.webp" alt="Плагин MF Design Checker" style="width:292px;height:348px"><img loading="lazy" class="flat" src="img/dx_resizer_b.webp" alt="Плагин MF Resizer" style="width:272px;height:348px"></div>
+<img loading="lazy" class="flat" src="img/dx_task_canvas.webp" alt="Канвас анализа задачи" style="width:600px;height:450px"></div>
+</div>
+</section></div>
+<div class="stage"><section id="final" class="final">
+<p class="ceyebrow">Спасибо за внимание</p>
+<h2 class="ftitle">Подробно о каждом проекте расскажу на встрече</h2>
+<p class="clead">Здесь коротко: что за продукт и что мы сделали. Процесс, решения и результаты покажу вживую.</p>
+</section></div>
+</main>
+<script>
+function fit(){document.querySelectorAll('.stage').forEach(function(s){var w=s.getBoundingClientRect().width,h=Math.round(w*9/16);s.style.height=h+'px';s.style.setProperty('--kx',w/1920);s.style.setProperty('--ky',h/1080);});}
+fit(); window.addEventListener('resize',fit);
+</script>
+</body>
+</html>

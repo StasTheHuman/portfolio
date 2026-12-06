@@ -245,7 +245,7 @@ section.cyan{background:#00AEEF;color:#0A0F1E;}
 </div>
 </main>
 <script>
-function fit(){document.querySelectorAll('.stage').forEach(function(s){var w=s.getBoundingClientRect().width,h=Math.round(w*9/16);s.style.height=h+'px';s.style.setProperty('--kx',w/1920);s.style.setProperty('--ky',h/1080);});}
+function fit(){var m=window.matchMedia('(max-width: 760px)').matches;document.querySelectorAll('.stage').forEach(function(s){if(m){s.style.height='';return;}var w=s.getBoundingClientRect().width,h=Math.round(w*9/16);s.style.height=h+'px';s.style.setProperty('--kx',w/1920);s.style.setProperty('--ky',h/1080);});}
 fit(); window.addEventListener('resize',fit);
 </script>
 </body>

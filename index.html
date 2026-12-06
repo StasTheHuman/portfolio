@@ -87,7 +87,18 @@ section { background:#F3F2EE; color:#17181C; font-family:'Golos Text', Arial, sa
 .ftitle { font-size:80px; font-weight:600; line-height:1.08; margin-top:32px; width:1300px; color:#F3F2EE; }
 
 @keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
-.panel .shot, .panel .flat, .panel .ylcol, .panel .dxcol, .panel .uxcol { animation:rise 600ms ease-out both; }
+.panel .shot, .panel .flat, .panel .ylcol, .panel .dxcol, .panel .uxcol, .panel .mecol { animation:rise 600ms ease-out both; }
+
+.p-me { background:#E6E4DD; }
+.mecol { width:968px; height:1080px; box-sizing:border-box; padding:96px 0 88px; display:flex; flex-direction:column; }
+.mecol .eyebrow { margin-top:0; }
+.lead2 { font-size:24px; line-height:1.35; color:#3C3D44; margin-top:20px; }
+.xgrid { display:flex; flex-direction:column; margin-top:24px; }
+.xrow { display:grid; grid-template-columns:240px 1fr; column-gap:32px; align-items:start; padding:28px 0; border-top:2px solid #CFCDC5; }
+.xhead { font-size:28px; font-weight:700; line-height:1.2; color:#17181C; }
+.xlist { font-size:24px; line-height:1.35; color:#3C3D44; padding-left:28px; }
+.xlist li { margin-bottom:10px; }
+@media (min-width:761px) { .final > * { position:relative; top:-120px; } .cshots { justify-content:flex-end; padding-right:88px; gap:24px; } .cshots > div { zoom:0.9; } }
 
 .info, .cinfo { box-sizing:border-box; }
 .title, .ctitle, .ftitle { font-weight:600; }
@@ -97,6 +108,80 @@ section { background:#F3F2EE; color:#17181C; font-family:'Golos Text', Arial, sa
 .view a { color:#17181C; text-decoration:none; }
 .view a::after { content:""; position:absolute; inset:0; border-radius:999px; }
 .view:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(23,24,28,0.22); }
+/* ===== Телефон: слайды перестраиваются в колонку ===== */
+@media (max-width: 760px) {
+  main { gap:10px; }
+  .stage { aspect-ratio:auto; height:auto !important; overflow:visible; }
+  .stage > section { position:static; width:auto; height:auto; transform:none; overflow:hidden; }
+  .stage img { max-width:100%; }
+
+  /* обложка */
+  .cover { flex-direction:column; }
+  .cinfo { width:auto; height:auto; padding:48px 20px 32px; }
+  .ceyebrow { font-size:14px; }
+  .ctitle { font-size:44px; margin-top:16px; }
+  .clead { font-size:17px; width:auto; margin-top:16px; }
+  .cinfo .spacer { flex:none; height:28px; }
+  .cname { font-size:22px; }
+  .crole { font-size:15px; margin-top:4px; }
+  .cshots { gap:10px; padding:8px 16px 40px; align-items:flex-start; }
+  .cshots > div { min-width:0; margin-top:0 !important; }
+  .cs1 { flex:315 1 0; } .cs2 { flex:323 1 0; } .cs3 { flex:350 1 0; }
+  .cs1 { margin-top:28px !important; }
+  .cs3 { margin-top:-12px !important; }
+  .cshots img { width:100% !important; height:auto !important; border-radius:14px; }
+
+  /* слайды кейсов */
+  .case { flex-direction:column; }
+  .info { width:auto; height:auto; padding:40px 20px 28px !important; }
+  .brand { font-size:17px; }
+  .eyebrow { font-size:14px; margin-top:2px; }
+  .title { font-size:30px; margin-top:20px; }
+  .lead { font-size:17px; margin-top:12px; }
+  .did { font-size:15px; margin-top:16px; padding-left:20px; }
+  .did li, #dx .did li { margin-bottom:6px; }
+  .stats { gap:20px; margin-top:12px; }
+  .stat .num { font-size:26px; }
+  .stat .cap { font-size:14px; margin-top:4px; }
+  .info .spacer { flex:none; height:20px; }
+  .tags { gap:8px; flex-wrap:wrap; }
+  .tag { font-size:13px; padding:6px 12px; border-radius:6px; }
+
+  .panel { position:relative; height:auto; flex-wrap:wrap; gap:10px; padding:28px 14px 92px; align-items:flex-start; }
+  .panel > .shot { width:calc((100% - 20px) / 3) !important; height:auto !important; border-radius:12px; box-shadow:0 10px 24px rgba(23,24,28,0.16); }
+  .flat { border-radius:8px; }
+
+  /* лендинги Yota */
+  .p-yl .ylcol { width:100%; gap:10px; }
+  .p-yl .ylcol img { width:100% !important; height:auto !important; }
+  .p-yl > .flat { width:calc((100% - 10px) / 2) !important; height:auto !important; }
+
+  /* DX */
+  .dxcol { width:100%; gap:10px; }
+  .dxrow { width:100%; gap:10px; }
+  .dxrow img { flex:1; min-width:0; width:auto !important; height:auto !important; }
+  .dxcol > img { width:100% !important; height:auto !important; }
+
+  /* кнопка */
+  .view { position:absolute; top:auto; bottom:24px; left:0; right:0; margin:0 auto; width:max-content; font-size:16px; padding:12px 24px; }
+
+  /* финал */
+  .final { padding:56px 20px; min-height:90vh; min-height:90svh; box-sizing:border-box; justify-content:center; }
+  .final .ceyebrow { font-size:14px; }
+  .ftitle { font-size:32px; width:auto; margin-top:16px; }
+  .final .clead { font-size:17px; }
+
+  /* обо мне */
+  .lead2 { font-size:15px; margin-top:10px; }
+  .panel.p-me { padding:28px 20px 32px; }
+  .mecol { width:100%; height:auto; padding:0; }
+  .xgrid { margin-top:12px; }
+  .xrow { grid-template-columns:1fr; row-gap:10px; padding:18px 0; }
+  .xhead { font-size:18px; }
+  .xlist { font-size:15px; padding-left:20px; }
+  .xlist li { margin-bottom:6px; }
+}
+
 </style>
 </head>
 <body>
@@ -116,6 +201,25 @@ section { background:#F3F2EE; color:#17181C; font-family:'Golos Text', Arial, sa
 <div class="cs3"><img class="shot" src="img/yl_blink_a.webp" alt="Лендинг Yota × Blink" style="width:350px;height:700px"></div>
 </div>
 </section></div>
+<div class="stage"><section id="about" class="case" data-transition="fade">
+<div class="info">
+<p class="brand">Обо мне</p>
+<p class="eyebrow">Head of Product Design · МегаФон и Yota</p>
+<h2 class="title">Лидер<br>дизайн-функции</h2>
+<p class="lead">Опыт стратегии трансформации UX-культуры в крупных экосистемах МегаФона и Yota. Специализируюсь на построении Design Ops и связывании дизайн-стратегии с P&amp;L компании.</p>
+<p class="lead2">Выстраиваю прозрачные процессы, где дизайн работает на рост Retention, LTV и оптимизацию операционных костов.</p>
+<p class="lead2">Преподаватель НИУ ВШЭ, ментор для Design Leads.</p>
+<div class="spacer"></div>
+<div class="tags"><p class="tag">Design Ops</p><p class="tag">Data-Driven Design</p></div>
+</div>
+<div class="panel p-me">
+<div class="mecol">
+<p class="eyebrow">Экспертиза</p>
+<div class="xgrid"><div class="xrow"><h3 class="xhead">Стратегия и продукт</h3><ul class="xlist"><li>Разработка дизайн-стратегии</li><li>Прямое взаимодействие с C-level</li><li>Создание и масштабирование дизайн-систем как внутреннего продукта (Cycle Time, Cost saving)</li><li>Data-Driven Design: внедрение UX-метрик в продуктовые дашборды</li></ul></div><div class="xrow"><h3 class="xhead">Процессы и управление</h3><ul class="xlist"><li>Построение оргструктуры дизайна, грейдирование, матрица компетенций, развитие Team Leads и дизайн-культуры</li><li>Выстраивание сквозных процессов от исследований до выхода продукта</li><li>Управление бюджетом, оптимизация FTE vs подрядчики, операционная эффективность департамента</li></ul></div><div class="xrow"><h3 class="xhead">Комплексные системы</h3><ul class="xlist"><li>B2C &amp; B2B/B2X: опыт работы со сложными интерфейсами для массового и корпоративного сегмента</li><li>Управление внешними ресурсами, тендеры, контроль качества аутсорс-команд</li></ul></div></div>
+</div>
+</div>
+</section>
+</div>
 <div class="stage"><section id="mf26" class="case" data-transition="fade">
 <div class="info">
 <p class="brand">МегаФон</p>
@@ -201,11 +305,10 @@ section { background:#F3F2EE; color:#17181C; font-family:'Golos Text', Arial, sa
 <div class="stage"><section id="final" class="final">
 <p class="ceyebrow">Спасибо за внимание</p>
 <h2 class="ftitle">Подробно о каждом проекте расскажу на встрече</h2>
-<p class="clead">Здесь коротко: что за продукт и что мы сделали. Процесс, решения и результаты покажу вживую.</p>
 </section></div>
 </main>
 <script>
-function fit(){document.querySelectorAll('.stage').forEach(function(s){var w=s.getBoundingClientRect().width,h=Math.round(w*9/16);s.style.height=h+'px';s.style.setProperty('--kx',w/1920);s.style.setProperty('--ky',h/1080);});}
+function fit(){var m=window.matchMedia('(max-width: 760px)').matches;document.querySelectorAll('.stage').forEach(function(s){if(m){s.style.height='';return;}var w=s.getBoundingClientRect().width,h=Math.round(w*9/16);s.style.height=h+'px';s.style.setProperty('--kx',w/1920);s.style.setProperty('--ky',h/1080);});}
 fit(); window.addEventListener('resize',fit);
 </script>
 </body>

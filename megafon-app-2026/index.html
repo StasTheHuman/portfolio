@@ -60,6 +60,10 @@ p{margin:0}
 .scr img.x{opacity:0;transition:opacity .7s ease}
 .scr img.x.on{opacity:1}
 .scr.tall img{aspect-ratio:.46;animation:pan 16s ease-in-out infinite}
+.scr.tall.fix{position:relative;padding-top:15.28%}
+.scr.tall.fix img{aspect-ratio:.495}
+.scr.tall.fix img.sb{grid-area:auto;position:absolute;top:0;left:0;width:100%;aspect-ratio:720/110;animation:none;z-index:2}
+.scr.tall.fix img.sbg{z-index:3;opacity:0}
 @keyframes pan{0%,14%{object-position:50% 0}46%,62%{object-position:50% 100%}94%,100%{object-position:50% 0}}
 figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;color:var(--mute);max-width:28ch;margin-inline:auto}
 /* chapters */
@@ -152,13 +156,13 @@ figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;colo
     <p class="lead">Мы полностью пересмотрели подход к главной странице приложения оператора. Это больше не витрина того, что важно компании, а понятная картина того, что важно абоненту.</p>
     <div class="chip" aria-live="polite"><i id="hdot"></i><span id="hlab">Всё хорошо</span></div>
     <div class="stage" aria-label="Главный экран в трёх состояниях">
-      <div class="phone p2"><div class="body"><div class="scr tall"><img src="img/good_full.webp" alt="Главный экран целиком, состояние «Всё хорошо»"></div></div></div>
+      <div class="phone p2"><div class="body"><div class="scr tall fix"><img class="sb" src="img/good_sb.webp" alt=""><img class="sb sbg" src="img/good_sbw.webp" alt=""><img src="img/good_tall_body.webp" alt="Главный экран целиком, состояние «Всё хорошо» с раскрытой карточкой совета дня"></div></div></div>
       <div class="phone p1"><div class="body"><div class="scr" id="hscr">
-        <img class="x on" src="img/good_open.webp" alt="Шапка «Всё хорошо» с советом дня">
+        <img class="x on" src="img/good_full.webp" alt="Шапка «Всё хорошо», карточки свёрнуты">
         <img class="x" src="img/rec_open.webp" alt="Шапка «Есть рекомендации» с карточкой про баланс мамы">
         <img class="x" src="img/bad_open.webp" alt="Шапка «Есть 3 проблемы» с карточкой «Баланс ниже нуля»">
       </div></div></div>
-      <div class="phone p3"><div class="body"><div class="scr tall"><img src="img/bad_full.webp" style="animation-delay:-8s" alt="Главный экран целиком, состояние «Есть 3 проблемы»"></div></div></div>
+      <div class="phone p3"><div class="body"><div class="scr tall fix"><img class="sb" src="img/bad_sb.webp" alt=""><img class="sb sbg" src="img/bad_sbw.webp" alt=""><img src="img/bad_full_body.webp" style="animation-delay:-8s" alt="Главный экран целиком, состояние «Есть 3 проблемы»"></div></div></div>
     </div>
   </div>
 </header>
@@ -374,6 +378,25 @@ figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;colo
   };
   btns.forEach(b => b.addEventListener('click', () => setState(+b.dataset.k)));
   setState(0);
+
+  // status bar: colour fades to the interface grey as the coloured header scrolls under it
+  const bars = [...document.querySelectorAll('.scr.tall.fix')].map(b => ({ body: b.querySelector('img:not(.sb)'), grey: b.querySelector('img.sbg') }));
+  let barsOn = false, barsRaf = 0;
+  const tick = () => {
+    for (const { body, grey } of bars) {
+      const nw = body.naturalWidth, nh = body.naturalHeight, cw = body.clientWidth, ch = body.clientHeight;
+      if (!nw || !cw) continue;
+      const yPct = parseFloat((getComputedStyle(body).objectPosition.split(' ')[1]) || '0');
+      const boxN = nw * ch / cw, scroll = Math.max(0, nh - boxN) * yPct / 100;
+      const k = Math.min(1, Math.max(0, (scroll - 40) / 360));
+      grey.style.opacity = (k * k * (3 - 2 * k)).toFixed(3);
+    }
+    barsRaf = barsOn ? requestAnimationFrame(tick) : 0;
+  };
+  if (!rm && bars.length) {
+    const barsIo = new IntersectionObserver(es => { barsOn = es.some(e => e.isIntersecting); if (barsOn && !barsRaf) barsRaf = requestAnimationFrame(tick); });
+    barsIo.observe(document.querySelector('.stage'));
+  }
 
   const reel = document.getElementById('reel');
   const stepBy = dir => { const f = reel.querySelector('figure'); const w = f ? f.getBoundingClientRect().width + 16 : 300; reel.scrollBy({ left: dir * w, behavior: rm ? 'auto' : 'smooth' }); };

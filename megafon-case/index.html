@@ -52,6 +52,7 @@ p{margin:0}
 .body::after{content:"";position:absolute;top:calc(9px + var(--w,260px)*.035);left:50%;width:30%;height:calc(var(--w,260px)*.075);transform:translateX(-50%);background:#0a0b0d;border-radius:99px;z-index:2}
 .scr{border-radius:calc(var(--w,260px)*.125);overflow:hidden;background:var(--sb,#fff);position:relative;padding-top:calc(var(--w,260px)*.12)}
 .scr img{width:100%;aspect-ratio:var(--r);object-fit:cover;object-position:50% 0;transform:scale(1.035);transform-origin:50% 0}
+.scr.nobar{padding-top:0}.scr.noscale img{transform:none}.scr.lowbar{padding-top:calc(var(--w,260px)*.1)}
 .scr.tall img{aspect-ratio:.47;animation:pan 14s ease-in-out infinite}
 @keyframes pan{0%,14%{object-position:50% 0}46%,62%{object-position:50% 100%}94%,100%{object-position:50% 0}}
 figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;color:var(--mute);max-width:26ch;margin-inline:auto}
@@ -137,9 +138,9 @@ figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;colo
     <p class="lead">Личный кабинет, который всегда под рукой. Новая дизайн-система, пересобранный главный экран и сервисы экосистемы в одном приложении.</p>
     <div class="pills"><span class="pill solid">10 наград Tagline Awards и Workspace Digital Awards</span><span class="pill">iOS и Android</span></div>
     <div class="stage" aria-label="Экраны приложения">
-      <div class="phone p2"><div class="fl"><div class="body"><div class="scr" style="--sb:#fff"><img src="img/b.webp" style="--r:388/777" alt="Главный экран: блок тарифа"></div></div></div></div>
-      <div class="phone p1"><div class="fl"><div class="body"><div class="scr" style="--sb:#05a34e"><img src="img/a.webp" style="--r:388/827" alt="Главный экран: баланс и остатки"></div></div></div></div>
-      <div class="phone p3"><div class="fl"><div class="body"><div class="scr" style="--sb:#e9f0fb"><img src="img/c.webp" style="--r:388/777" alt="Главный экран: блок сервисов"></div></div></div></div>
+      <div class="phone p2"><div class="fl"><div class="body"><div class="scr" style="--sb:#fff"><img src="img/b.webp" style="--r:581/1157" alt="Главный экран: блок тарифа"></div></div></div></div>
+      <div class="phone p1"><div class="fl"><div class="body"><div class="scr nobar" style="--sb:#05a34e"><img src="img/a.webp" style="--r:581/1245" alt="Главный экран: баланс и остатки"></div></div></div></div>
+      <div class="phone p3"><div class="fl"><div class="body"><div class="scr" style="--sb:#e9f0fb"><img src="img/c.webp" style="--r:581/1157" alt="Главный экран: блок сервисов"></div></div></div></div>
     </div>
   </div>
 </header>
@@ -197,9 +198,9 @@ figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;colo
       </div>
     </div>
     <div class="trio">
-      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr"><img src="img/b.webp" style="--r:388/777" alt="Блок тарифа на главном экране" loading="lazy"></div></div></div><figcaption>Вынесли информацию о тарифе на главный экран</figcaption></figure>
-      <figure class="rv mid" style="margin:0"><div class="phone"><div class="body"><div class="scr" style="--sb:#05a34e"><img src="img/a.webp" style="--r:388/827" alt="Баланс, остатки, истории и расходы" loading="lazy"></div></div></div><figcaption>Оставили ключевую информацию на виду</figcaption></figure>
-      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr" style="--sb:#e9f0fb"><img src="img/c.webp" style="--r:388/777" alt="Интерактивный блок сервисов" loading="lazy"></div></div></div><figcaption>Создали интерактивный блок сервисов: статус и управление без перехода в разделы</figcaption></figure>
+      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr"><img src="img/b.webp" style="--r:581/1157" alt="Блок тарифа на главном экране" loading="lazy"></div></div></div><figcaption>Вынесли информацию о тарифе на главный экран</figcaption></figure>
+      <figure class="rv mid" style="margin:0"><div class="phone"><div class="body"><div class="scr nobar" style="--sb:#05a34e"><img src="img/a.webp" style="--r:581/1245" alt="Баланс, остатки, истории и расходы" loading="lazy"></div></div></div><figcaption>Оставили ключевую информацию на виду</figcaption></figure>
+      <figure class="rv" style="margin:0"><div class="phone"><div class="body"><div class="scr" style="--sb:#e9f0fb"><img src="img/c.webp" style="--r:581/1157" alt="Интерактивный блок сервисов" loading="lazy"></div></div></div><figcaption>Создали интерактивный блок сервисов: статус и управление без перехода в разделы</figcaption></figure>
     </div>
   </div>
 </section>
@@ -217,8 +218,8 @@ figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;colo
         </div>
       </div>
       <div class="duo rv">
-        <div class="phone"><div class="body"><div class="scr" style="--sb:#2b1446"><img src="img/d.webp" style="--r:386/755" alt="Раздел «Для меня»: игры и смартшопинг" loading="lazy"></div></div></div>
-        <div class="phone"><div class="body"><div class="scr"><img src="img/e.webp" style="--r:388/751" alt="Выбор категорий для ленты" loading="lazy"></div></div></div>
+        <div class="phone"><div class="body"><div class="scr lowbar noscale" style="--sb:#f2f2f3"><img src="img/d.webp" style="--r:570/1075" alt="Раздел «Для меня»: игры и смартшопинг" loading="lazy"></div></div></div>
+        <div class="phone"><div class="body"><div class="scr nobar noscale"><img src="img/e.webp" style="--r:573/1144" alt="Выбор категорий для ленты" loading="lazy"></div></div></div>
       </div>
     </div>
   </div>
@@ -235,9 +236,9 @@ figcaption{font-size:15px;line-height:1.4;margin-top:16px;text-align:center;colo
       </div>
     </div>
     <div class="trio">
-      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#e8d6c8"><img src="img/f.webp" style="--r:386/842" alt="Игра «Панельки нашего двора»" loading="lazy"></div></div></div><h3>Панельки нашего двора</h3><figcaption>Пиксельный стиль и отсылки к советской и постсоветской эпохам. Цель: построить самую высокую панельку</figcaption><div style="text-align:center"><span class="prize"><i class="gold"></i><i class="silver"></i><i class="bronze"></i>&nbsp;Tagline и Workspace</span></div></div>
-      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#14122a"><img src="img/g.webp" style="--r:388/837" alt="Игра «Тайны галактики»" loading="lazy"></div></div></div><h3>Тайны галактики</h3><figcaption>Футуристические «3 в ряд» с пазлом, своей планетой и колесом фортуны</figcaption><div style="text-align:center"><span class="prize"><i class="bronze"></i>&nbsp;Tagline Awards 2022</span></div></div>
-      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#7fcf6b"><img src="img/h.webp" style="--r:386/840" alt="Игра «МегаСлова»" loading="lazy"></div></div></div><h3>МегаСлова</h3><figcaption>Классический филворд: яркие цвета уравновешивают интеллектуальную часть</figcaption></div>
+      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#e8d6c8"><img src="img/f.webp" style="--r:578/1253" alt="Игра «Панельки нашего двора»" loading="lazy"></div></div></div><h3>Панельки нашего двора</h3><figcaption>Пиксельный стиль и отсылки к советской и постсоветской эпохам. Цель: построить самую высокую панельку</figcaption><div style="text-align:center"><span class="prize"><i class="gold"></i><i class="silver"></i><i class="bronze"></i>&nbsp;Tagline и Workspace</span></div></div>
+      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#14122a"><img src="img/g.webp" style="--r:581/1246" alt="Игра «Тайны галактики»" loading="lazy"></div></div></div><h3>Тайны галактики</h3><figcaption>Футуристические «3 в ряд» с пазлом, своей планетой и колесом фортуны</figcaption><div style="text-align:center"><span class="prize"><i class="bronze"></i>&nbsp;Tagline Awards 2022</span></div></div>
+      <div class="rv"><div class="phone"><div class="body"><div class="scr" style="--sb:#7fcf6b"><img src="img/h.webp" style="--r:578/1250" alt="Игра «МегаСлова»" loading="lazy"></div></div></div><h3>МегаСлова</h3><figcaption>Классический филворд: яркие цвета уравновешивают интеллектуальную часть</figcaption></div>
     </div>
   </div>
 </section>
